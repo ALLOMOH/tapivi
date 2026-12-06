@@ -454,7 +454,7 @@
     cancelAnimationFrame(fadeRaf);
     const from = music.volume, t0 = performance.now();
     const step = (t) => {
-      const k = Math.min(1, (t - t0) / ms);
+      const k = Math.max(0, Math.min(1, (t - t0) / ms));
       music.volume = from + (to - from) * k;
       if (k < 1) fadeRaf = requestAnimationFrame(step);
       else if (done) done();

@@ -6,10 +6,14 @@
      SETTINGS: edit these lines
      ========================================================= */
   const CONFIG = {
-    // WhatsApp number in international format, digits only (e.g. "2250700000000").
-    whatsapp: "",
-    // Prices shown on the plans. Leave empty to show "Sur devis / On quote".
-    prices: { essentiel: "", premium: "", prestige: "" },
+    // WhatsApp number in international format, digits only.
+    whatsapp: "2250704750954",
+    // Starting prices in FCFA ("dès ..."). "code" is the source-code option added on top of a plan.
+    prices: { essentiel: 28000, premium: 60000, prestige: 80000, code: 10000 },
+  };
+  const EVENTS = {
+    fr: ["Mariage", "Nikah", "Dot", "Fiançailles", "Baptême", "Anniversaire", "Hommage", "Inauguration", "Gala", "Remise de diplôme"],
+    en: ["Wedding", "Nikah", "Dowry", "Engagement", "Naming day", "Birthday", "Tribute", "Opening", "Gala", "Graduation"],
   };
 
   const MODELS = [
@@ -58,54 +62,66 @@
   const I18N = {
     fr: {},
     en: {
-      "nav.models": "Templates", "nav.how": "How it works", "nav.plans": "Plans",
-      "cta.order": "Order", "cta.models": "See the templates", "cta.wa": "Chat on WhatsApp", "cta.pick": "Choose",
+      "nav.models": "Templates", "nav.why": "Why us", "nav.plans": "Pricing",
+      "cta.order": "Order", "cta.models": "See the templates", "cta.wa": "Order on WhatsApp",
+      "cta.pickE": "Choose Essentiel", "cta.pickP": "Choose Premium", "cta.pickX": "Choose Prestige",
       "cta.thisModel": "I want this design", "cta.demo": "Live demo", "cta.demoShort": "Demo", "cta.choose": "Choose it",
-      "hero.kicker": "Digital invitations · worldwide",
-      "hero.t1": "Invitations", "hero.t2": "that open", "hero.t3": "like magic.",
-      "hero.lead": "Your invitation becomes an animated website: an envelope to tap, music, the programme, directions and a countdown. One link to share on WhatsApp, and your guests, wherever they are, feel the moment.",
-      "facts.delivery": "delivery", "facts.link": "link to share", "facts.music": "music & animations",
-      "env.names": "Your names here", "env.sub": "You are invited", "env.hint": "Tap the envelope", "env.aria": "Open the envelope",
-      "models.eyebrow": "01 · Templates", "models.t1": "Choose your", "models.t2": "world",
-      "models.lead": "Each template is a real animated website. Open the demo, tap the envelope, move your mouse or finger: this is exactly what your guests will see.",
-      "custom.title": "Made to measure", "custom.desc": "Send us your poster or your idea: we create a one-of-a-kind invitation in your colours.", "custom.tags": "Any event",
-      "custom.visual": "Your poster,<br>your idea",
-      "how.eyebrow": "02 · How it works", "how.t1": "From your poster", "how.t2": "to your link",
-      "how.s1.t": "Choose", "how.s1.p": "A template from the gallery, or simply send your poster: we take it from there.",
-      "how.s2.t": "Send your details", "how.s2.p": "Names, dates, places, photo, contacts… straight on WhatsApp.",
-      "how.s3.t": "We build, you approve", "how.s3.p": "You get a preview and we fine-tune the details with you.",
-      "how.s4.t": "Share", "how.s4.p": "Your link and a QR code to print on your cards. Your guests just tap.",
-      "plans.eyebrow": "03 · Plans", "plans.t1": "A plan for", "plans.t2": "every celebration", "plans.popular": "Most popular",
-      "plan.e1": "Animated envelope to open", "plan.e2": "One page: names, date, venue", "plan.e3": "Background music", "plan.e4": "Google Maps directions", "plan.e5": "Countdown",
-      "plan.p0": "Everything in Essentiel, plus:", "plan.p1": "Multi-day programme", "plan.p2": "Interactive animations (mouse & touch)", "plan.p3": "Couple photo, dress code", "plan.p4": "Add to calendar & sharing", "plan.p5": "Printable QR code",
-      "plan.x0": "Everything in Premium, plus:", "plan.x1": "100% custom design", "plan.x2": "Bilingual (e.g. English / French)", "plan.x3": "RSVP", "plan.x4": "Photo gallery", "plan.x5": "Express delivery",
-      "plans.note": "Wedding, dowry, nikah, engagement, naming ceremony, birthday, opening, tribute… tell us your event.",
-      "order.eyebrow": "04 · Order", "order.t1": "Let's talk about", "order.t2": "your celebration",
-      "order.lead": "Fill in these few lines: your message opens straight in WhatsApp, ready to send. We reply quickly.",
-      "order.note": "No account to create, no online payment: everything happens in the chat.",
-      "f.name": "Your first name", "f.event": "Type of event", "f.model": "Template", "f.plan": "Plan", "f.date": "Event date", "f.city": "City / country", "f.msg": "A word about your project (optional)", "f.send": "Send on WhatsApp",
+      "hero.t1": "Don't send them", "hero.t2": "a picture.", "hero.t3": "Send a feeling.",
+      "hero.lead": "Tapvite turns your poster into a living invitation: an envelope to tap, music that starts, hearts that fly… and every detail of your celebration at their fingertips. One link on WhatsApp, and every guest says \u201cwow\u201d.",
+      "facts.delivery": "to delivery", "facts.app": "app to install",
+      "env.names": "Your names here", "env.sub": "You are invited", "env.hint": "Tap the envelope, try it!", "env.aria": "Open the envelope",
+      "why.eyebrow": "01 · Why Tapvite", "why.t1": "Everything your paper card", "why.t2": "will never do.",
+      "why.c1.t": "The \u201cwow\u201d from the very first second", "why.c1.p": "Guests tap the envelope, the seal pops, the card rises. You don't scroll through a Tapvite: you live it.",
+      "why.c2.t": "Music that feels like you", "why.c2.p": "Gentle, joyful or spiritual: it starts when the envelope opens and sets the mood.",
+      "why.c3.t": "Nobody gets lost", "why.c3.p": "Directions open in Google Maps with one tap. No more \u201cwhere are you?\u201d calls.",
+      "why.c4.t": "Nobody forgets the big day", "why.c4.p": "A live countdown and add-to-calendar in a single tap.",
+      "why.c5.t": "One link, the whole world", "why.c5.p": "Family in Abidjan, Paris or Montreal feels the same emotion at the same moment.",
+      "why.c6.t": "Zero paper, always up to date", "why.c6.p": "Time changed? Venue moved? We update it and every guest has the right info.",
+      "models.eyebrow": "02 · Templates", "models.t1": "Choose your", "models.t2": "world.",
+      "models.lead": "These aren't mock-ups: they're real websites. Open a demo, tap the envelope, play with it. This is exactly what your guests will experience.",
+      "custom.title": "Made to measure", "custom.desc": "Your poster sets the tone: we design a one-of-a-kind invitation in your colours.", "custom.tags": "Any event",
+      "custom.visual": "Your poster,<br>your world",
+      "how.eyebrow": "03 · How it works", "how.t1": "From your poster", "how.t2": "to your website, in 4 steps.",
+      "how.s1.t": "Send your poster", "how.s1.p": "It's essential: it gives us your colours, your text and your style.", "how.s1.b": "Required",
+      "how.s2.t": "Pick a template and plan", "how.s2.p": "Or let us advise you on WhatsApp based on your event and budget.",
+      "how.s3.t": "We build, you approve", "how.s3.p": "You get a private preview and we fine-tune every detail with you.",
+      "how.s4.t": "Share it, they're amazed", "how.s4.p": "Your link is ready: WhatsApp, Facebook, TikTok… Your guests just tap.",
+      "plans.eyebrow": "04 · Pricing", "plans.t1": "Clear prices.", "plans.t2": "Memories that last.", "plans.popular": "Most popular",
+      "plan.e.pitch": "To announce simply, with style.", "plan.p.pitch": "For couples who want to leave a mark.", "plan.x.pitch": "The full experience, 100% you.",
+      "plan.e1": "Animated envelope to open", "plan.e2": "Names, date, time and venue", "plan.e3": "Background music", "plan.e4": "One-tap directions", "plan.e5": "Countdown",
+      "plan.p0": "Everything in Essentiel, plus:", "plan.p1": "Multi-day programme", "plan.p2": "Animations that follow your finger", "plan.p3": "Couple photo and dress code", "plan.p4": "Add to calendar and sharing", "plan.p5": "One-tap contacts (call, WhatsApp)",
+      "plan.x0": "Everything in Premium, plus:", "plan.x1": "100% custom design", "plan.x2": "Bilingual website", "plan.x3": "Guest RSVP", "plan.x4": "Photo gallery", "plan.x5": "Express delivery",
+      "extra.host.t": "Hosting and maintenance included", "extra.host.p": "Your website stays online and we look after it. Nothing to manage: you just enjoy your celebration.",
+      "extra.code.t": "Source code option", "extra.code.p": "Prefer to host your website yourself? We hand over all the code. Example: Prestige + source code = {pxc} FCFA.",
+      "order.eyebrow": "05 · Order", "order.t1": "Your celebration deserves", "order.t2": "more than a picture.",
+      "order.lead": "Fill in these few lines: your message opens in WhatsApp, ready to send. We reply quickly.",
+      "order.note": "<b>Your poster is required.</b> Send it in the WhatsApp chat right after your message: without it, we can't build your website.",
+      "f.name": "Your first name", "f.event": "Your event", "f.model": "Template", "f.plan": "Plan", "f.date": "Event date", "f.city": "City / country", "f.code": "I also want the source code (+{code} FCFA)", "f.msg": "A word about your project (optional)", "f.send": "Send on WhatsApp",
       "ev.wedding": "Wedding", "ev.nikah": "Muslim wedding (Nikah)", "ev.dot": "Traditional wedding / Dowry", "ev.engage": "Engagement", "ev.baptism": "Naming ceremony", "ev.birthday": "Birthday", "ev.tribute": "Tribute / Funeral", "ev.other": "Other",
-      "faq.eyebrow": "05 · Questions", "faq.t1": "You may be", "faq.t2": "wondering…",
+      "faq.eyebrow": "06 · Questions", "faq.t1": "You may be", "faq.t2": "wondering…",
+      "faq.q0": "Why is my poster required?", "faq.a0": "Because your website is its continuation: we carry over its colours, text, photos and style. No poster, no website true to your celebration.",
       "faq.q1": "Do my guests need to install an app?", "faq.a1": "No. It's a simple link that opens on phone, tablet or computer, anywhere in the world.",
-      "faq.q2": "How long until I get my invitation?", "faq.a2": "Usually 24 to 72 hours after we receive all your details. Faster with express delivery.",
-      "faq.q3": "Can you start from my own poster?", "faq.a3": "Yes, it's our speciality: send your poster and we carry over its colours, text and style.",
+      "faq.q2": "How soon do I get my website?", "faq.a2": "Usually 24 to 72 hours after we receive your poster and all your details. Faster with express delivery.",
+      "faq.q3": "Who takes care of hosting?", "faq.a3": "We do. Hosting and maintenance are included. If you'd rather get the source code and host it yourself, that's available as an option (+{code} FCFA).",
       "faq.q4": "What about the music?", "faq.a4": "We pick a royalty-free melody that suits your event with you: gentle, joyful, traditional or spiritual.",
       "faq.q5": "How does payment work?", "faq.a5": "We discuss it on WhatsApp: mobile money, bank transfer or another method depending on your country.",
+      "final.t1": "Ready to make them say", "final.t2": "\u201cwow\u201d?", "final.p": "Send your poster today, share your link tomorrow.",
       "footer.by": "Designed and built by",
       "status.demos": "demos", "status.theme": "colour", "status.lang": "language",
       "viewer.full": "Open full screen", "viewer.close": "Close", "themes.label": "Site colour",
-      "price.quote": "On quote", "price.from": "from",
+      "price.from": "from",
       "toast.noNumber": "WhatsApp number not set yet", "toast.name": "Please enter your first name",
       "msg.hello": "Hello Tapvite! 👋", "msg.name": "My name is", "msg.event": "Event", "msg.model": "Template", "msg.plan": "Plan", "msg.date": "Date", "msg.city": "City", "msg.more": "Details", "msg.custom": "Made to measure",
+      "msg.code": "Source code option: yes", "msg.poster": "📎 I'm sending my poster right after this message.",
       "section.home": "home",
     },
   };
   // French is written in the HTML; keep a copy so we can switch back
   const FR_EXTRA = {
     "cta.demo": "Démo en direct", "cta.demoShort": "Démo", "cta.choose": "Le choisir",
-    "custom.title": "Sur mesure", "custom.desc": "Envoyez-nous votre affiche ou votre idée : on crée une invitation unique, à vos couleurs.", "custom.tags": "Tout événement",
-    "custom.visual": "Votre affiche,<br>votre idée",
-    "price.quote": "Sur devis", "price.from": "dès",
+    "custom.title": "Sur mesure", "custom.desc": "Votre affiche donne le ton : on crée une invitation unique, à vos couleurs.", "custom.tags": "Tout événement",
+    "custom.visual": "Votre affiche,<br>votre univers",
+    "msg.code": "Option code source : oui", "msg.poster": "📎 Je vous envoie mon affiche juste après ce message.",
     "toast.noNumber": "Numéro WhatsApp pas encore configuré", "toast.name": "Indiquez votre prénom",
     "msg.hello": "Bonjour Tapvite ! 👋", "msg.name": "Je m'appelle", "msg.event": "Événement", "msg.model": "Modèle", "msg.plan": "Formule", "msg.date": "Date", "msg.city": "Ville", "msg.more": "Détails", "msg.custom": "Sur mesure",
     "section.home": "accueil",
@@ -125,7 +141,7 @@
   const modelsEl = $("#models");
   function renderModels() {
     modelsEl.innerHTML = MODELS.map((m, i) => `
-      <article class="model r" style="--d:${(i % 3) * 0.1}s">
+      <article class="model r" style="--d:${(i % 3) * 0.12}s">
         <div class="model__visual" style="--bg:${m.bg};--env:${m.env};--seal:${m.seal}" data-open="${m.slug}" role="button" tabindex="0" aria-label="${t("cta.demo")} · ${m.name}">
           <img src="modeles/${m.slug}/assets/img/couple.svg" alt="" loading="lazy">
           <span class="model__env"></span>
@@ -169,8 +185,10 @@
     document.documentElement.lang = l;
     $$("[data-i18n]").forEach((el) => {
       const k = el.dataset.i18n;
-      el.innerHTML = l === "en" && I18N.en[k] ? I18N.en[k] : htmlFR.get(el);
+      el.innerHTML = fill(l === "en" && I18N.en[k] ? I18N.en[k] : htmlFR.get(el));
     });
+    splitTitles();
+    renderMarquee();
     $$("[data-i18n-aria]").forEach((el) => {
       const k = el.dataset.i18nAria;
       el.setAttribute("aria-label", l === "en" && I18N.en[k] ? I18N.en[k] : ariaFR.get(el));
@@ -184,11 +202,47 @@
   }
   $("#langBtn").addEventListener("click", () => setLang(lang === "fr" ? "en" : "fr"));
 
+  /* ---------- Prices: formatted, and counted up when they appear ---------- */
+  const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+  const fill = (html) => html
+    .replace(/\{code\}/g, fmt(CONFIG.prices.code))
+    .replace(/\{pxc\}/g, fmt(CONFIG.prices.prestige + CONFIG.prices.code));
+  const counted = new WeakSet();
   function renderPrices() {
-    $$("[data-price]").forEach((el) => {
-      const p = CONFIG.prices[el.dataset.price];
-      el.textContent = p ? `${t("price.from")} ${p}` : t("price.quote");
+    $$("[data-count]").forEach((el) => {
+      el.textContent = fmt(counted.has(el) || reduceMotion || !ioCount ? CONFIG.prices[el.dataset.count] : 0);
     });
+  }
+  function countUp(el) {
+    if (counted.has(el)) return;
+    counted.add(el);
+    const to = CONFIG.prices[el.dataset.count];
+    if (reduceMotion) { el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 1400;
+    const tick = (now) => {
+      const k = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = fmt(Math.round((to * e) / 500) * 500);
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = fmt(to);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- Split titles into words that rise one after the other ---------- */
+  function splitTitles() {
+    $$("[data-split]").forEach((title) => {
+      let i = 0;
+      $$(".line", title).forEach((line) => {
+        const words = line.textContent.trim().split(/\s+/);
+        line.innerHTML = words.map((w) => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(" ");
+      });
+    });
+  }
+
+  /* ---------- Marquee of events ---------- */
+  function renderMarquee() {
+    const heart = `<svg><use href="#heart"/></svg>`;
+    const row = EVENTS[lang].map((e, i) => `<span>${i % 3 === 1 ? `<em>${e}</em>` : e}${heart}</span>`).join("");
+    $("#marquee").innerHTML = row + row;
   }
 
   /* ---------- Theme (same palette as the developer's portfolio) ---------- */
@@ -336,12 +390,43 @@
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 }) : null;
   function observe(els) { els.forEach((el) => (io ? io.observe(el) : el.classList.add("is-in"))); }
-  $$(".steps .step").forEach((el, i) => el.style.setProperty("--d", `${i * 0.1}s`));
-  $$(".plans .plan").forEach((el, i) => el.style.setProperty("--d", `${i * 0.1}s`));
+  const ioCount = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { setTimeout(() => countUp(en.target), 250); ioCount.unobserve(en.target); } });
+  }, { threshold: 0.6 }) : null;
+  $$("[data-count]").forEach((el) => (ioCount ? ioCount.observe(el) : countUp(el)));
+  [".steps .step", ".plans .plan", ".bento .cell", ".extras .extra", ".faq details"].forEach((sel) =>
+    $$(sel).forEach((el, i) => el.style.setProperty("--d", `${(i % 4) * 0.09}s`)));
+
+  /* ---------- Model cards tilt toward the pointer ---------- */
+  if (finePointer && !reduceMotion) {
+    modelsEl.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".model");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--ty", `${(((e.clientX - r.left) / r.width) - 0.5) * 7}deg`);
+      card.style.setProperty("--tx", `${(0.5 - (e.clientY - r.top) / r.height) * 7}deg`);
+    });
+    modelsEl.addEventListener("pointerout", (e) => {
+      const card = e.target.closest(".model");
+      if (card && !card.contains(e.relatedTarget)) { card.style.removeProperty("--tx"); card.style.removeProperty("--ty"); }
+    });
+
+    /* Magnetic buttons */
+    document.addEventListener("pointermove", (e) => {
+      $$(".btn--magnet").forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        const near = Math.abs(dx) < r.width / 2 + 40 && Math.abs(dy) < r.height / 2 + 40;
+        b.style.setProperty("--mx", near ? `${dx * 0.22}px` : "0px");
+        b.style.setProperty("--my", near ? `${dy * 0.3}px` : "0px");
+      });
+    }, { passive: true });
+  }
 
   /* ---------- Header state, active section, status bar ---------- */
   const top = $("#top");
-  const sections = ["modeles", "etapes", "formules", "commander", "faq"].map((id) => document.getElementById(id));
+  const sections = ["pourquoi", "modeles", "etapes", "formules", "commander", "faq"].map((id) => document.getElementById(id));
+  const progressEl = $("#progress"), stepsWrap = $(".steps-wrap"), stepsFill = $("#stepsFill"), stepEls = $$(".steps .step");
   const navLinks = $$(".nav a");
   function onScroll() {
     top.classList.toggle("is-stuck", window.scrollY > 10);
@@ -349,6 +434,12 @@
     sections.forEach((s) => { if (s.getBoundingClientRect().top < H * 0.4) current = s; });
     navLinks.forEach((a) => a.classList.toggle("is-active", current && a.getAttribute("href") === `#${current.id}`));
     $("#statusSection").textContent = current ? current.id : t("section.home");
+    const max = document.documentElement.scrollHeight - H;
+    progressEl.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max, 0, 1) : 0})`;
+    const r = stepsWrap.getBoundingClientRect();
+    const p = clamp((H * 0.85 - r.top) / (r.height + H * 0.35), 0, 1);
+    stepsFill.style.setProperty("--p", p.toFixed(3));
+    stepEls.forEach((el, i) => el.classList.toggle("is-lit", p >= (i + 0.5) / stepEls.length));
   }
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -365,9 +456,22 @@
     frameEl.src = `modeles/${slug}/`;
     viewer.hidden = false;
     document.body.style.overflow = "hidden";
+    fitPhone();
     $("#statusMode").textContent = "PREVIEW";
     $(".viewer__icon[data-close]").focus();
   }
+  // The demo renders at a real phone width (390 px) and is scaled to fit the mock-up,
+  // so the layout inside never gets squeezed.
+  const PHONE_W = 390;
+  function fitPhone() {
+    if (viewer.hidden) return;
+    const screen = $("#phoneScreen");
+    const w = screen.clientWidth, h = screen.clientHeight;
+    const s = w / PHONE_W;
+    frameEl.style.height = `${h / s}px`;
+    frameEl.style.transform = `scale(${s})`;
+  }
+  window.addEventListener("resize", fitPhone);
   function closeViewer() {
     viewer.hidden = true;
     frameEl.src = "about:blank";
@@ -425,7 +529,9 @@
     ];
     if (f.get("date")) lines.push(`• ${t("msg.date")} : ${new Date(f.get("date") + "T12:00").toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" })}`);
     if (f.get("city")) lines.push(`• ${t("msg.city")} : ${f.get("city").trim()}`);
+    if (f.get("code")) lines.push(`• ${t("msg.code")} (+${fmt(CONFIG.prices.code)} FCFA)`);
     if (f.get("msg")) lines.push(`• ${t("msg.more")} : ${f.get("msg").trim()}`);
+    lines.push("", t("msg.poster"));
     const text = encodeURIComponent(lines.join("\n"));
     if (!CONFIG.whatsapp) { toast(t("toast.noNumber")); return; }
     window.open(`https://wa.me/${CONFIG.whatsapp}?text=${text}`, "_blank", "noopener");
@@ -447,7 +553,10 @@
   setTheme(THEMES.includes(savedTheme) ? savedTheme : "orange");
   const qLang = new URLSearchParams(location.search).get("lang");
   setLang(qLang === "en" || qLang === "fr" ? qLang : savedLang === "en" ? "en" : "fr");
+  $$(".hero .r").forEach((el, i) => el.style.setProperty("--d", `${0.45 + i * 0.12}s`));
   observe($$(".r"));
+  observe($$("[data-split]").filter((el) => !el.closest(".hero")));
+  requestAnimationFrame(() => $(".hero__title").classList.add("is-in"));
   const qModel = new URLSearchParams(location.search).get("modele");
   if (qModel && [...$("#modelSelect").options].some((o) => o.value === qModel)) $("#modelSelect").value = qModel;
   onScroll();

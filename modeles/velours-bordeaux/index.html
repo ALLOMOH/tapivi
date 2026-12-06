@@ -270,9 +270,10 @@
   <a class="tv-demo" href="../../?modele=velours-bordeaux#commander">
     <span class="tv-demo__dot"></span>Modèle démo · Commander ce modèle <b>→</b>
   </a>
-  <script>if(self!==top)document.querySelector(".tv-demo").remove()</script>
+  <script>if(self!==top){document.querySelector(".tv-demo").remove();document.documentElement.classList.add("tv-framed")}</script>
   <style>
     .tv-demo{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:70;display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .85rem;border-radius:999px;background:#160d1a;color:#fff;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 24px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .3s}
+    html.tv-framed,html.tv-framed body{scrollbar-width:none;-ms-overflow-style:none}html.tv-framed::-webkit-scrollbar,html.tv-framed body::-webkit-scrollbar{display:none}
     .tv-demo:hover{transform:translateY(-2px)}
     .tv-demo b{color:#ff8a3d}
     .tv-demo__dot{width:8px;height:8px;border-radius:50%;background:#ff6a1a;box-shadow:0 0 0 0 rgba(255,106,26,.6);animation:tvPing 1.8s infinite}
