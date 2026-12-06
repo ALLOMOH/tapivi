@@ -469,6 +469,10 @@ main, .top, .footer { position: relative; z-index: 1; }
 .footer__credit { margin: 0; font-size: .68rem; color: rgba(255, 255, 255, .4); }
 .footer__credit a { color: inherit; }
 .footer__legal { margin: .6rem 0 0; max-width: 46ch; font-size: .75rem; color: rgba(255, 255, 255, .5); }
+.footer__privacy { color: rgba(255, 255, 255, .75); text-underline-offset: 3px; }
+.footer__privacy:hover { color: #fff; }
+.form__privacy { margin: -.2rem 0 0; font-size: .78rem; line-height: 1.5; color: rgba(255, 255, 255, .62); text-align: center; }
+.form__privacy a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 .status {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   display: none; align-items: center; gap: 14px;
