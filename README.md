@@ -1,4 +1,4 @@
-# Tapvite · Tap. Open. Celebrate.
+# Tapivi · Tap. Open. Celebrate.
 
 Showcase for animated digital invitations: a gallery of live templates, plans, and an order form that opens a ready-made WhatsApp message. French and English.
 

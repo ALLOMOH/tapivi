@@ -1,4 +1,4 @@
-/* Tapvite demo template */
+/* Tapivi demo template */
 (() => {
   "use strict";
 

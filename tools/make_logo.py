@@ -1,78 +1,132 @@
-"""Builds the Tapvite logo files (text converted to outlines from Sora, SIL OFL)."""
-import sys, pathlib
+"""Builds the Tapivi logo files (piste C · le V-rabat).
+
+The wordmark is Sora ExtraBold (800), converted to outlines so the SVGs
+render the same everywhere, without the font installed.
+Usage: python make_logo.py path/to/Sora[wght].ttf
+"""
+import sys
+from pathlib import Path
+
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.boundsPen import BoundsPen
 
-FONT, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
-PLUM, ORANGE, GOLD, CREAM = "#2a0f2e", "#ff6a1a", "#ffb547", "#fff7ee"
+OUT = Path(__file__).parent / "final"
+OUT.mkdir(exist_ok=True)
 
-font = instantiateVariableFont(TTFont(FONT), {"wght": 700})
-gs, cmap, hmtx = font.getGlyphSet(), font.getBestCmap(), font["hmtx"]
+PLUM, PLUM2, CREAM, ORANGE, GOLD = "#2a0f2e", "#3d1640", "#fbf6ef", "#ff6a1a", "#ffb547"
+HEART = (
+    "M12 21.2s-7.6-4.6-9.7-9.3C.8 8.5 3 4.4 6.7 4.4c2.1 0 3.6 1.2 4.4 2.7.2.3.5.3.7 0"
+    " .8-1.5 2.3-2.7 4.4-2.7 3.7 0 5.9 4.1 4.4 7.5-2.1 4.7-8.6 9.3-8.6 9.3z"
+)
 
-def word(text, x0, tracking=-20):
-    out, x = [], x0
-    for ch in text:
-        g = cmap[ord(ch)]
-        pen = SVGPathPen(gs); gs[g].draw(pen)
-        out.append((x, pen.getCommands(), ch))
-        x += hmtx[g][0] + tracking
-    return out, x
-
-# Mark: open envelope, card with a heart, orbit around the world with a tap point
-def mark(light=False):
-    body = "#3d1640" if not light else "#7a3580"
-    return f'''
-  <defs>
-    <linearGradient id="tvFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GOLD}"/><stop offset="1" stop-color="{ORANGE}"/></linearGradient>
-    <linearGradient id="tvBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{body}"/><stop offset="1" stop-color="{PLUM}"/></linearGradient>
-  </defs>
-  <path d="M10 70 A52 19 -16 0 1 108 42" fill="none" stroke="{ORANGE}" stroke-width="3.2" stroke-linecap="round" opacity=".45"/>
-  <path d="M24 52 L60 20 L96 52 Z" fill="url(#tvFlap)"/>
-  <rect x="33" y="30" width="54" height="42" rx="5" fill="{CREAM}"/>
-  <path d="M60 58.5s-10.6-6.4-13.5-12.9C44.4 40.8 47.5 35 52.6 35c2.9 0 5 1.7 6.1 3.8.3.4.7.4 1 0 1.1-2.1 3.2-3.8 6.1-3.8 5.1 0 8.2 5.8 6.1 10.6-2.9 6.5-11.9 12.9-11.9 12.9z" fill="{ORANGE}"/>
-  <path d="M24 52 H96 V92 a8 8 0 0 1-8 8 H32 a8 8 0 0 1-8-8z" fill="url(#tvBody)"{' stroke="#fff7ee" stroke-opacity=".55" stroke-width="2"' if light else ''}/>
-  <path d="M24 54 L60 79 L96 54" fill="none" stroke="{CREAM}" stroke-opacity=".9" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M108 42 A52 19 -16 0 1 10 70" fill="none" stroke="{ORANGE}" stroke-width="3.6" stroke-linecap="round"/>
-  <circle cx="107" cy="43" r="6.5" fill="{ORANGE}"/>
-  <circle cx="107" cy="43" r="11" fill="none" stroke="{ORANGE}" stroke-opacity=".45" stroke-width="2"/>
-  <path d="M100 14l2.4 5.4 5.4 2.4-5.4 2.4-2.4 5.4-2.4-5.4-5.4-2.4 5.4-2.4z" fill="{GOLD}"/>'''
-
-def svg(w, h, body):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{body}\n</svg>\n'
-
-(OUT / "tapvite-mark.svg").write_text(svg(120, 120, mark()), encoding="utf-8")
-
-# Wordmark "tapvıte" with a heart as the dot of the i
+# ---------- wordmark outlines ----------
+font = instantiateVariableFont(TTFont(sys.argv[1]), {"wght": 800})
+gs = font.getGlyphSet()
+cmap = font.getBestCmap()
 upm = font["head"].unitsPerEm
-S = 72 / upm  # cap ~ 72px tall text
-def wordmark(tap_color):
-    a, x = word("tap", 0)
-    b, x2 = word("vıte", x)
-    paths = []
-    for gx, d, ch in a:
-        paths.append(f'<path transform="translate({gx} 0)" d="{d}" fill="{tap_color}"/>')
-    i_x = None
-    for gx, d, ch in b:
-        paths.append(f'<path transform="translate({gx} 0)" d="{d}" fill="{ORANGE}"/>')
-        if ch == "ı": i_x = gx + hmtx[cmap[ord("ı")]][0] / 2
-    xh = font["OS/2"].sxHeight
-    heart = f'<g transform="translate({i_x} {xh + 230}) scale(13 -13) translate(-12 -12.5)"><path d="M12 21.2s-7.6-4.6-9.7-9.3C.8 8.5 3 4.4 6.7 4.4c2.1 0 3.6 1.2 4.4 2.7.2.3.5.3.7 0 .8-1.5 2.3-2.7 4.4-2.7 3.7 0 5.9 4.1 4.4 7.5-2.1 4.7-8.6 9.3-8.6 9.3z" fill="{ORANGE}"/></g>'
-    return "".join(paths) + heart, x2
+TRACK = -0.03 * upm  # same letter-spacing as the board
 
-for name, tapc, light in [("tapvite-logo.svg", PLUM, False), ("tapvite-logo-light.svg", CREAM, True)]:
-    g, wpx = wordmark(tapc)
-    width_units = wpx
-    txt_w = width_units * S
-    W = int(132 + txt_w + 10)
-    body = f'''
-  <g>{mark(light)}</g>
-  <g transform="translate(136 86) scale({S:.5f} {-S:.5f})">{g}</g>'''
-    (OUT / name).write_text(svg(W, 120, body), encoding="utf-8")
 
-# Favicon: mark on a plum rounded square
-fav = f'''<rect width="120" height="120" rx="28" fill="{CREAM}"/>
-  <g transform="translate(4 6) scale(.92)">{mark()}</g>'''
-(OUT / "favicon.svg").write_text(svg(120, 120, fav), encoding="utf-8")
-print("done", W)
+def word(text: str, size: float, x0: float, baseline: float):
+    """Returns ([(char, svg path)], width, (ymin, ymax)) for `text` at `size` px."""
+    k = size / upm
+    x = 0.0
+    parts, ymin, ymax = [], 1e9, -1e9
+    for i, ch in enumerate(text):
+        g = gs[cmap[ord(ch)]]
+        t = (k, 0, 0, -k, x0 + x * k, baseline)
+        pen = SVGPathPen(gs)
+        g.draw(TransformPen(pen, t))
+        b = BoundsPen(gs)
+        g.draw(TransformPen(b, t))
+        if b.bounds:
+            ymin, ymax = min(ymin, b.bounds[1]), max(ymax, b.bounds[3])
+        parts.append((ch, pen.getCommands()))
+        x += g.width + (TRACK if i < len(text) - 1 else 0)
+    return parts, x * k, (ymin, ymax)
+
+
+# ---------- the mark (120 × 120 grid) ----------
+def mark_defs(p: str) -> str:
+    return (
+        f'<linearGradient id="{p}g" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="{GOLD}"/><stop offset="1" stop-color="{ORANGE}"/></linearGradient>'
+    )
+
+
+def mark(p: str, rays: str = GOLD, with_rays: bool = True) -> str:
+    r = (
+        f'<g stroke="{rays}" stroke-width="4.2" stroke-linecap="round">'
+        f'<path d="M29 21 l-8 -6"/><path d="M91 21 l8 -6"/><path d="M25 36 l-10 -1"/><path d="M95 36 l10 -1"/></g>'
+    ) if with_rays else ""
+    return (
+        f'<path d="M20 52 L60 90 L100 52" fill="none" stroke="url(#{p}g)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<path transform="translate(38 10) scale(1.85)" d="{HEART}" fill="{ORANGE}"/>'
+        + r
+    )
+
+
+def svg(w, h, body, defs=""):
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" height="{h:.0f}">'
+        f"<defs>{defs}</defs>{body}</svg>\n"
+    )
+
+
+def write(name, content):
+    (OUT / name).write_text(content, encoding="utf-8")
+    print("wrote", name)
+
+
+# mark alone
+write("tapivi-mark.svg", svg(120, 120, mark("m"), mark_defs("m")))
+
+# horizontal logo: mark 120 + gap + wordmark, centred on the x-height block
+SIZE = 92
+GAP = 26
+parts, ww, (ymin, ymax) = word("tapivi", SIZE, 0, 0)
+W = 120 + GAP + ww + 6
+H = 130
+mid_glyph = (ymin + ymax) / 2  # vertical centre of ink (relative to baseline 0)
+baseline = H / 2 - mid_glyph + 4
+
+
+def logo(text_color: str, p: str) -> str:
+    ps, _, _ = word("tapivi", SIZE, 120 + GAP, baseline)
+    paths = "".join(f'<path d="{d}" fill="{ORANGE if ch == "v" else text_color}"/>' for ch, d in ps)
+    return svg(W, H, f'<g transform="translate(0 {(H - 120) / 2:.1f})">{mark(p)}</g>{paths}', mark_defs(p))
+
+
+write("tapivi-logo.svg", logo(PLUM, "l"))  # for light backgrounds
+write("tapivi-logo-light.svg", logo(CREAM, "d"))  # for dark backgrounds
+
+# wordmark alone
+ps, ww2, (a, b) = word("tapivi", 100, 2, 0)
+hh = b - a
+write(
+    "tapivi-wordmark.svg",
+    svg(ww2 + 6, hh + 8, f'<g transform="translate(0 {-a + 4:.1f})">'
+        + "".join(f'<path d="{d}" fill="{ORANGE if ch == "v" else PLUM}"/>' for ch, d in ps) + "</g>"),
+)
+
+# app icon / favicon: plum rounded square with the mark
+icon_defs = mark_defs("i") + (
+    f'<linearGradient id="ibg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a2560"/>'
+    f'<stop offset=".55" stop-color="{PLUM2}"/><stop offset="1" stop-color="{PLUM}"/></linearGradient>'
+)
+write(
+    "tapivi-icon.svg",
+    svg(120, 120, f'<rect width="120" height="120" rx="28" fill="url(#ibg)"/><g transform="translate(14 16) scale(.77)">{mark("i")}</g>', icon_defs),
+)
+write(
+    "favicon.svg",
+    svg(64, 64, f'<rect width="64" height="64" rx="15" fill="url(#ibg)"/><g transform="translate(3 4) scale(.48)">{mark("i", with_rays=False)}</g>', icon_defs),
+)
+# round profile picture (WhatsApp, Instagram, TikTok): safe zone is the inner circle
+write(
+    "tapivi-profil.svg",
+    svg(120, 120, f'<rect width="120" height="120" fill="url(#ibg)"/><g transform="translate(24 25) scale(.6)">{mark("i")}</g>', icon_defs),
+)

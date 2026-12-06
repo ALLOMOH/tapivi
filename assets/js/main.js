@@ -1,4 +1,4 @@
-/* Tapvite · Tap. Open. Celebrate. */
+/* Tapivi · Tap. Open. Celebrate. */
 (() => {
   "use strict";
 
@@ -69,11 +69,11 @@
       "hero.photoAlt": "A newlywed couple laughing with joy as they discover their invitation on a phone", "hero.bubble": "\u201cIt's our invitation!\u201d",
       "why.photoAlt": "A guest bursting with joy as she opens her invitation on her phone",
       "hero.t1": "Don't send them", "hero.t2": "a picture.", "hero.t3": "Send a feeling.",
-      "hero.lead": "Tapvite turns your poster into a living invitation: an envelope to tap, music that starts, hearts that fly… and every detail of your celebration at their fingertips. One link on WhatsApp, and every guest says \u201cwow\u201d.",
+      "hero.lead": "Tapivi turns your poster into a living invitation: an envelope to tap, music that starts, hearts that fly… and every detail of your celebration at their fingertips. One link on WhatsApp, and every guest says \u201cwow\u201d.",
       "facts.delivery": "to delivery", "facts.app": "app to install",
       "env.names": "Your names here", "env.sub": "You are invited", "env.hint": "Tap the envelope!", "env.aria": "Open the envelope",
-      "why.eyebrow": "01 · Why Tapvite", "why.t1": "Everything your paper card", "why.t2": "will never do.",
-      "why.c1.t": "The \u201cwow\u201d from the very first second", "why.c1.p": "Guests tap the envelope, the seal pops, the card rises. You don't scroll through a Tapvite: you live it.",
+      "why.eyebrow": "01 · Why Tapivi", "why.t1": "Everything your paper card", "why.t2": "will never do.",
+      "why.c1.t": "The \u201cwow\u201d from the very first second", "why.c1.p": "Guests tap the envelope, the seal pops, the card rises. You don't scroll through a Tapivi: you live it.",
       "why.c2.t": "Music that feels like you", "why.c2.p": "Gentle, joyful or spiritual: it starts when the envelope opens and sets the mood.",
       "why.c3.t": "Nobody gets lost", "why.c3.p": "Directions open in Google Maps with one tap. No more \u201cwhere are you?\u201d calls.",
       "why.c4.t": "Nobody forgets the big day", "why.c4.p": "A live countdown and add-to-calendar in a single tap.",
@@ -94,9 +94,9 @@
       "plan.p0": "Everything in Essentiel, plus:", "plan.p1": "Multi-day programme", "plan.p2": "Animations that follow your finger", "plan.p3": "Couple photo and dress code", "plan.p4": "Add to calendar and sharing", "plan.p5": "One-tap contacts (call, WhatsApp)",
       "plan.x0": "Everything in Premium, plus:", "plan.x1": "100% custom design", "plan.x2": "Bilingual website", "plan.x3": "Guest RSVP", "plan.x4": "Photo gallery", "plan.x5": "Express delivery",
       "extra.host.t": "Hosting and maintenance included", "extra.host.p": "Your website stays online and we look after it. Nothing to manage: you just enjoy your celebration.",
-      "extra.domain.t": "Custom domain option", "extra.domain.p": "An address with your names, like <b>awa-and-kofi.com</b>, easier to remember and share. Without this option, your website is online on a Tapvite address, at the normal price.",
+      "extra.domain.t": "Custom domain option", "extra.domain.p": "An address with your names, like <b>awa-and-kofi.com</b>, easier to remember and share. Without this option, your website is online on a Tapivi address, at the normal price.",
       "f.domain": "I want my own domain name (+{domain} FCFA)", "est.total": "Estimated total", "est.domain": "Custom domain", "est.code": "Source code",
-      "faq.q6": "Can I have an address with my name?", "faq.a6": "Yes, with the domain option (+{domain} FCFA): your website opens on an address like awa-and-kofi.com. Without it, it stays online on a Tapvite address at no extra cost.",
+      "faq.q6": "Can I have an address with my name?", "faq.a6": "Yes, with the domain option (+{domain} FCFA): your website opens on an address like awa-and-kofi.com. Without it, it stays online on a Tapivi address at no extra cost.",
       "msg.domain": "Custom domain option: yes", "msg.total": "Estimated total",
       "extra.code.t": "Source code option", "extra.code.p": "Prefer to host your website yourself? We hand over all the code. Example: Prestige + source code = {pxc} FCFA.",
       "order.eyebrow": "05 · Order", "order.t1": "Your celebration deserves", "order.t2": "more than a picture.",
@@ -118,7 +118,7 @@
       "viewer.full": "Open full screen", "viewer.close": "Close", "themes.label": "Site colour",
       "price.from": "from",
       "toast.noNumber": "WhatsApp number not set yet", "toast.name": "Please enter your first name",
-      "msg.hello": "Hello Tapvite! 👋", "msg.name": "My name is", "msg.event": "Event", "msg.model": "Template", "msg.plan": "Plan", "msg.date": "Date", "msg.city": "City", "msg.more": "Details", "msg.custom": "Made to measure",
+      "msg.hello": "Hello Tapivi! 👋", "msg.name": "My name is", "msg.event": "Event", "msg.model": "Template", "msg.plan": "Plan", "msg.date": "Date", "msg.city": "City", "msg.more": "Details", "msg.custom": "Made to measure",
       "msg.code": "Source code option: yes", "msg.poster": "📎 I'm sending my poster right after this message.",
       "section.home": "home",
     },
@@ -131,7 +131,7 @@
     "est.domain": "Nom de domaine", "est.code": "Code source", "msg.domain": "Option nom de domaine : oui", "msg.total": "Total estimé",
     "msg.code": "Option code source : oui", "msg.poster": "📎 Je vous envoie mon affiche juste après ce message.",
     "toast.noNumber": "Numéro WhatsApp pas encore configuré", "toast.name": "Indiquez votre prénom",
-    "msg.hello": "Bonjour Tapvite ! 👋", "msg.name": "Je m'appelle", "msg.event": "Événement", "msg.model": "Modèle", "msg.plan": "Formule", "msg.date": "Date", "msg.city": "Ville", "msg.more": "Détails", "msg.custom": "Sur mesure",
+    "msg.hello": "Bonjour Tapivi ! 👋", "msg.name": "Je m'appelle", "msg.event": "Événement", "msg.model": "Modèle", "msg.plan": "Formule", "msg.date": "Date", "msg.city": "Ville", "msg.more": "Détails", "msg.custom": "Sur mesure",
     "section.home": "accueil", "price.from": "dès",
     "music.label": "Musique", "music.on": "Activer la musique", "music.off": "Couper la musique",
   };
