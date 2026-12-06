@@ -712,3 +712,77 @@ main, .top, .footer { position: relative; z-index: 1; }
   .hero__photo img { animation: none; }
   .btn--magnet { translate: none; }
 }
+
+/* =========================================================
+   LOADER · logo motion intro, then the site opens in waves
+   ========================================================= */
+.loader { display: none; }
+.js .loader {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+  background: radial-gradient(ellipse 70% 50% at 50% 42%, #4a1a50, #2a0f2e 62%, #1c0920);
+}
+.js.is-loading, .js.is-loading body { overflow: hidden; }
+.loader.is-gone { display: none; }
+.loader__logo { display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform .7s cubic-bezier(.7,0,.3,1), opacity .5s ease, filter .6s ease; }
+.loader.is-out .loader__logo { transform: scale(.55); opacity: 0; filter: blur(8px); }
+.ld__mark, .ld__word { overflow: visible; display: block; }
+
+/* camera: a slow push-in on the whole logo, then the mark floats */
+.loader__logo { animation: ldPush 2.4s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes ldPush { from { scale: .86; } to { scale: 1; } }
+.ld__markwrap { position: relative; width: 150px; height: 150px; animation: ldFloat 2.2s ease-in-out 2s infinite; }
+.ld__mark { position: relative; }
+@keyframes ldFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+/* glow and shockwave when the heart lands */
+.ld__glow { position: absolute; inset: -70px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, rgba(255,150,60,.55), rgba(255,106,26,.18) 38%, transparent 64%); opacity: 0; animation: ldGlow 1.3s ease-out .72s both; }
+@keyframes ldGlow { 0% { opacity: 0; transform: scale(.4); } 22% { opacity: 1; transform: scale(1.12); } 100% { opacity: .5; transform: scale(1); } }
+.ld__ring { position: absolute; left: 50%; top: 27%; width: 0; height: 0; translate: -50% -50%; border-radius: 50%; border: 3px solid #ffb547; opacity: 0; animation: ldRing .75s cubic-bezier(.2,.7,.3,1) .76s both; }
+@keyframes ldRing { 0% { opacity: 1; width: 0; height: 0; } 100% { opacity: 0; width: 240px; height: 240px; } }
+
+/* sparks bursting out with the rays */
+.ld__sparks b { position: absolute; left: 50%; top: 27%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #ffb547; opacity: 0; animation: ldSpark .85s cubic-bezier(.15,.8,.3,1) 1.25s both; }
+.ld__sparks b:nth-child(even) { background: #ff6a1a; width: 5px; height: 5px; animation-delay: 1.3s; }
+@keyframes ldSpark { 0% { opacity: 1; transform: rotate(var(--a)) translateX(10px) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scale(.2); } }
+
+/* a light sweep across "tapivi" once it is written */
+.ld__shine { opacity: .85; pointer-events: none; }
+.ld__word { width: min(262px, 62vw); height: auto; }
+
+/* 1 · the heart falls from the top and lands with a squash */
+.ld__heart { transform-box: fill-box; transform-origin: 50% 100%; animation: ldHeart 1s cubic-bezier(.34,1.3,.5,1) .15s both, ldBeat 1.1s ease-in-out 1.9s infinite; }
+@keyframes ldHeart {
+  0% { transform: translateY(-110vh) scale(.7); }
+  62% { transform: translateY(0) scale(1.18, .82); }
+  78% { transform: translateY(-6px) scale(.95, 1.06); }
+  100% { transform: none; }
+}
+@keyframes ldBeat { 0%, 100% { transform: none; } 15% { transform: scale(1.1); } 30% { transform: scale(.97); } 45% { transform: scale(1.05); } }
+
+/* 2 · the chevron draws itself like a smile */
+.ld__smile { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ldDraw .7s cubic-bezier(.65,0,.35,1) .7s forwards; }
+@keyframes ldDraw { to { stroke-dashoffset: 0; } }
+
+/* 3 · the rays pop out */
+.ld__rays path { transform-box: fill-box; transform-origin: center; opacity: 0; animation: ldRay .45s cubic-bezier(.34,1.6,.5,1) both; }
+.ld__rays path:nth-child(1) { animation-delay: 1.25s; } .ld__rays path:nth-child(2) { animation-delay: 1.3s; }
+.ld__rays path:nth-child(3) { animation-delay: 1.35s; } .ld__rays path:nth-child(4) { animation-delay: 1.4s; }
+@keyframes ldRay { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+
+/* 4 · "tapivi" writes itself, each letter dropping from above */
+.ld__l:not([fill]) { fill: #fbf6ef; }
+.ld__l { opacity: 0; animation: ldLetter .55s cubic-bezier(.34,1.45,.5,1) calc(1.35s + var(--i) * .08s) both; }
+@keyframes ldLetter { from { opacity: 0; transform: translateY(-46px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* 5 · waves rolling out from the centre while the site appears */
+.loader__waves { position: absolute; inset: 0; pointer-events: none; }
+.loader__waves i { position: absolute; left: 50%; top: 50%; width: 0; height: 0; translate: -50% -50%; border-radius: 50%; opacity: 0; }
+.loader__waves i:nth-child(1) { border: 3px solid #ffb547; }
+.loader__waves i:nth-child(2) { border: 3px solid #ff6a1a; }
+.loader__waves i:nth-child(3) { border: 2px solid rgba(251,246,239,.7); }
+.loader.is-out .loader__waves i { animation: ldWave 1.25s cubic-bezier(.2,.7,.3,1) both; }
+.loader.is-out .loader__waves i:nth-child(2) { animation-delay: .12s; }
+.loader.is-out .loader__waves i:nth-child(3) { animation-delay: .24s; }
+@keyframes ldWave { 0% { opacity: 1; width: 0; height: 0; } 70% { opacity: .8; } 100% { opacity: 0; width: 260vmax; height: 260vmax; } }
+
+@media (prefers-reduced-motion: reduce) { .js .loader { display: none; } }

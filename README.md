@@ -13,6 +13,7 @@ Showcase for animated digital invitations: a gallery of live templates, plans, a
 ## Credits
 Background music on the showcase: "Smooth Lovin" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
 AI photos (fictional people) generated with Figma AI.
+Loading-intro sound effects: Mixkit (mixkit.co), Mixkit Sound Effects Free License.
 Music in the demos: Kevin MacLeod (incompetech.com, CC BY), Jawad Syed (CC BY 3.0). Fonts: Sora, Instrument Serif, JetBrains Mono (Google Fonts, SIL OFL).
 
 Designed and built by SaurakiDev. All rights reserved: see LICENSE.

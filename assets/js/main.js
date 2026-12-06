@@ -700,10 +700,13 @@
   const qLang = new URLSearchParams(location.search).get("lang");
   setLang(qLang === "en" || qLang === "fr" ? qLang : savedLang === "en" ? "en" : "fr");
   $$(".hero .r").forEach((el, i) => el.style.setProperty("--d", `${0.45 + i * 0.12}s`));
-  observe($$(".r"));
-  observe($$("[data-split]").filter((el) => !el.closest(".hero")));
-  observe($$(".section__head"));
-  requestAnimationFrame(() => $(".hero__title").classList.add("is-in"));
+  // entrance animations start when the loader opens (see loader.js)
+  (window.TV_READY || Promise.resolve()).then(() => {
+    observe($$(".r"));
+    observe($$("[data-split]").filter((el) => !el.closest(".hero")));
+    observe($$(".section__head"));
+    requestAnimationFrame(() => $(".hero__title").classList.add("is-in"));
+  });
   const qModel = new URLSearchParams(location.search).get("modele");
   if (qModel && [...$("#modelSelect").options].some((o) => o.value === qModel)) $("#modelSelect").value = qModel;
   $("#year").textContent = new Date().getFullYear();
