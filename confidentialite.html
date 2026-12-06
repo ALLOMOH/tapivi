@@ -190,20 +190,6 @@
     <p>© <span id="year">2026</span> Tapivi · <a href="./">Accueil</a> · <a href="confidentialite.html" aria-current="page">Confidentialité</a></p>
   </footer>
 
-  <script>
-    // reveal on scroll + current year
-    document.getElementById("year").textContent = new Date().getFullYear();
-    (function () {
-      var els = document.querySelectorAll(".r");
-      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        els.forEach(function (el) { el.classList.add("is-in"); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
-      }, { rootMargin: "0px 0px -8% 0px" });
-      els.forEach(function (el, i) { if (el.closest(".hero, .cards")) el.style.transitionDelay = (i % 6) * 0.08 + "s"; io.observe(el); });
-    })();
-  </script>
+  <script src="assets/js/legal.js?v=1"></script>
 </body>
 </html>
