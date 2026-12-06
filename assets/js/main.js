@@ -9,7 +9,7 @@
     // WhatsApp number in international format, digits only.
     whatsapp: "2250704750954",
     // Starting prices in FCFA ("dès ..."). "code" is the source-code option added on top of a plan.
-    prices: { essentiel: 28000, premium: 60000, prestige: 80000, code: 10000 },
+    prices: { essentiel: 28000, premium: 60000, prestige: 80000, code: 10000, domain: 10000 },
   };
   const EVENTS = {
     fr: ["Mariage", "Nikah", "Dot", "Fiançailles", "Baptême", "Anniversaire", "Hommage", "Inauguration", "Gala", "Remise de diplôme"],
@@ -94,6 +94,10 @@
       "plan.p0": "Everything in Essentiel, plus:", "plan.p1": "Multi-day programme", "plan.p2": "Animations that follow your finger", "plan.p3": "Couple photo and dress code", "plan.p4": "Add to calendar and sharing", "plan.p5": "One-tap contacts (call, WhatsApp)",
       "plan.x0": "Everything in Premium, plus:", "plan.x1": "100% custom design", "plan.x2": "Bilingual website", "plan.x3": "Guest RSVP", "plan.x4": "Photo gallery", "plan.x5": "Express delivery",
       "extra.host.t": "Hosting and maintenance included", "extra.host.p": "Your website stays online and we look after it. Nothing to manage: you just enjoy your celebration.",
+      "extra.domain.t": "Custom domain option", "extra.domain.p": "An address with your names, like <b>awa-and-kofi.com</b>, easier to remember and share. Without this option, your website is online on a Tapvite address, at the normal price.",
+      "f.domain": "I want my own domain name (+{domain} FCFA)", "est.total": "Estimated total", "est.domain": "Custom domain", "est.code": "Source code",
+      "faq.q6": "Can I have an address with my name?", "faq.a6": "Yes, with the domain option (+{domain} FCFA): your website opens on an address like awa-and-kofi.com. Without it, it stays online on a Tapvite address at no extra cost.",
+      "msg.domain": "Custom domain option: yes", "msg.total": "Estimated total",
       "extra.code.t": "Source code option", "extra.code.p": "Prefer to host your website yourself? We hand over all the code. Example: Prestige + source code = {pxc} FCFA.",
       "order.eyebrow": "05 · Order", "order.t1": "Your celebration deserves", "order.t2": "more than a picture.",
       "order.lead": "Fill in these few lines: your message opens in WhatsApp, ready to send. We reply quickly.",
@@ -124,10 +128,11 @@
     "cta.demo": "Démo en direct", "cta.demoShort": "Démo", "cta.choose": "Le choisir",
     "custom.title": "Sur mesure", "custom.desc": "Votre affiche donne le ton : on crée une invitation unique, à vos couleurs.", "custom.tags": "Tout événement",
     "custom.visual": "Votre affiche,<br>votre univers",
+    "est.domain": "Nom de domaine", "est.code": "Code source", "msg.domain": "Option nom de domaine : oui", "msg.total": "Total estimé",
     "msg.code": "Option code source : oui", "msg.poster": "📎 Je vous envoie mon affiche juste après ce message.",
     "toast.noNumber": "Numéro WhatsApp pas encore configuré", "toast.name": "Indiquez votre prénom",
     "msg.hello": "Bonjour Tapvite ! 👋", "msg.name": "Je m'appelle", "msg.event": "Événement", "msg.model": "Modèle", "msg.plan": "Formule", "msg.date": "Date", "msg.city": "Ville", "msg.more": "Détails", "msg.custom": "Sur mesure",
-    "section.home": "accueil",
+    "section.home": "accueil", "price.from": "dès",
     "music.label": "Musique", "music.on": "Activer la musique", "music.off": "Couper la musique",
   };
 
@@ -209,6 +214,7 @@
     renderPrices();
     renderModels();
     music.ui();
+    renderEstimate();
     try { localStorage.setItem("tv-lang", l); } catch (_) {}
   }
   $("#langBtn").addEventListener("click", () => setLang(lang === "fr" ? "en" : "fr"));
@@ -217,6 +223,7 @@
   const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
   const fill = (html) => html
     .replace(/\{code\}/g, fmt(CONFIG.prices.code))
+    .replace(/\{domain\}/g, fmt(CONFIG.prices.domain))
     .replace(/\{pxc\}/g, fmt(CONFIG.prices.prestige + CONFIG.prices.code));
   const counted = new WeakSet();
   function renderPrices() {
@@ -349,6 +356,7 @@
       ctx.save(); ctx.globalAlpha = a; ctx.translate(p.x, p.y); ctx.rotate(p.rot); draw(p); ctx.restore();
     }
     stepEnv(dt, tt);
+    stepMagnets(dt);
     if (running) requestAnimationFrame(frame);
   }
   let last = performance.now(), running = false;
@@ -422,16 +430,43 @@
       if (card && !card.contains(e.relatedTarget)) { card.style.removeProperty("--tx"); card.style.removeProperty("--ty"); }
     });
 
-    /* Magnetic buttons */
+    /* Spotlight that follows the cursor on cards */
     document.addEventListener("pointermove", (e) => {
-      $$(".btn--magnet").forEach((b) => {
-        const r = b.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        const near = Math.abs(dx) < r.width / 2 + 40 && Math.abs(dy) < r.height / 2 + 40;
-        b.style.setProperty("--mx", near ? `${dx * 0.22}px` : "0px");
-        b.style.setProperty("--my", near ? `${dy * 0.3}px` : "0px");
-      });
+      const card = e.target.closest && e.target.closest(".plan, .cell, .extra, .step");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--gx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--gy", `${e.clientY - r.top}px`);
     }, { passive: true });
+  }
+
+  /* ---------- Magnetic buttons: they lean toward the cursor and follow it ---------- */
+  const magnet = { x: -9999, y: -9999, on: finePointer && !reduceMotion };
+  if (magnet.on) {
+    document.addEventListener("pointermove", (e) => { magnet.x = e.clientX; magnet.y = e.clientY; }, { passive: true });
+    document.addEventListener("pointerleave", () => { magnet.x = magnet.y = -9999; });
+  }
+  function stepMagnets(dt) {
+    if (!magnet.on) return;
+    $$(".btn--magnet").forEach((b) => {
+      const m = b._m || (b._m = { x: 0, y: 0, vx: 0, vy: 0 });
+      const r = b.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > H + 50) return;
+      const cx = r.left + r.width / 2 - m.x, cy = r.top + r.height / 2 - m.y;
+      const dx = magnet.x - cx, dy = magnet.y - cy;
+      const reach = Math.max(r.width, r.height) / 2 + 80;
+      const near = Math.hypot(dx / (r.width / 2 + 80), dy / (r.height / 2 + 80)) < 1 && Math.hypot(dx, dy) < reach + r.width / 2;
+      const tx = near ? clamp(dx * 0.4, -38, 38) : 0, ty = near ? clamp(dy * 0.5, -26, 26) : 0;
+      // spring: a little overshoot so it feels alive
+      m.vx = (m.vx + (tx - m.x) * 0.12 * dt) * Math.pow(0.78, dt);
+      m.vy = (m.vy + (ty - m.y) * 0.12 * dt) * Math.pow(0.78, dt);
+      m.x += m.vx * dt; m.y += m.vy * dt;
+      if (Math.abs(m.x) < 0.05 && Math.abs(m.y) < 0.05 && !near) { if (b._live) { b.style.removeProperty("--mx"); b.style.removeProperty("--my"); b._live = false; } m.x = m.y = m.vx = m.vy = 0; return; }
+      b._live = true;
+      b.style.setProperty("--mx", `${m.x.toFixed(2)}px`);
+      b.style.setProperty("--my", `${m.y.toFixed(2)}px`);
+      b.classList.toggle("is-near", near);
+    });
   }
 
   /* ---------- Header state, active section, status bar ---------- */
@@ -542,7 +577,9 @@
     ];
     if (f.get("date")) lines.push(`• ${t("msg.date")} : ${new Date(f.get("date") + "T12:00").toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" })}`);
     if (f.get("city")) lines.push(`• ${t("msg.city")} : ${f.get("city").trim()}`);
+    if (f.get("domain")) lines.push(`• ${t("msg.domain")} (+${fmt(CONFIG.prices.domain)} FCFA)`);
     if (f.get("code")) lines.push(`• ${t("msg.code")} (+${fmt(CONFIG.prices.code)} FCFA)`);
+    lines.push(`• ${t("msg.total")} : ${t("price.from")} ${fmt(estimate().total)} FCFA`);
     if (f.get("msg")) lines.push(`• ${t("msg.more")} : ${f.get("msg").trim()}`);
     lines.push("", t("msg.poster"));
     const text = encodeURIComponent(lines.join("\n"));
@@ -618,6 +655,33 @@
     };
   })();
 
+  /* ---------- Live price estimate in the order form ---------- */
+  function estimate() {
+    const plan = form.elements.plan.value;
+    const rows = [[plan, CONFIG.prices[plan.toLowerCase()] || 0]];
+    if (form.elements.domain.checked) rows.push([t("est.domain"), CONFIG.prices.domain]);
+    if (form.elements.code.checked) rows.push([t("est.code"), CONFIG.prices.code]);
+    return { rows, total: rows.reduce((a, r) => a + r[1], 0) };
+  }
+  let shownTotal = 0, totalRaf = 0;
+  function renderEstimate() {
+    const { rows, total } = estimate();
+    $("#estimateRows").innerHTML = rows.map(([n, v], i) => `<p class="estimate__row" style="--i:${i}"><span>${i ? "+ " : ""}${n}</span><b>${fmt(v)}</b></p>`).join("");
+    cancelAnimationFrame(totalRaf);
+    const from = shownTotal, t0 = performance.now();
+    const el = $("#estimateTotal");
+    const tick = (now) => {
+      const k = reduceMotion ? 1 : clamp((now - t0) / 600, 0, 1), e = 1 - Math.pow(1 - k, 3);
+      shownTotal = Math.round(from + (total - from) * e);
+      el.textContent = fmt(shownTotal);
+      if (k < 1) totalRaf = requestAnimationFrame(tick);
+    };
+    totalRaf = requestAnimationFrame(tick);
+    el.parentElement.classList.remove("is-bump"); void el.offsetWidth; el.parentElement.classList.add("is-bump");
+  }
+  form.addEventListener("change", (e) => { if (e.target.matches("[name=plan], [name=domain], [name=code]")) renderEstimate(); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-pick-plan]")) setTimeout(renderEstimate, 0); });
+
   /* ---------- Keyboard shortcuts (editor style) ---------- */
   document.addEventListener("keydown", (e) => {
     if ((e.target.closest && e.target.closest("input, select, textarea")) || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -644,6 +708,7 @@
   if (qModel && [...$("#modelSelect").options].some((o) => o.value === qModel)) $("#modelSelect").value = qModel;
   $("#year").textContent = new Date().getFullYear();
   music.ui();
+  renderEstimate();
   onScroll();
   start();
 })();
