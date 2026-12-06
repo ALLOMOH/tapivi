@@ -108,7 +108,8 @@
       "faq.q4": "What about the music?", "faq.a4": "We pick a royalty-free melody that suits your event with you: gentle, joyful, traditional or spiritual.",
       "faq.q5": "How does payment work?", "faq.a5": "We discuss it on WhatsApp: mobile money, bank transfer or another method depending on your country.",
       "final.t1": "Ready to make them say", "final.t2": "\u201cwow\u201d?", "final.p": "Send your poster today, share your link tomorrow.",
-      "footer.by": "Designed and built by",
+      "footer.music": "Music:", "music.label": "Music", "music.on": "Turn the music on", "music.off": "Turn the music off",
+      "footer.by": "Designed and built by", "footer.rights": "All rights reserved. Templates, text and code are protected: copying or reselling is prohibited.",
       "status.demos": "demos", "status.theme": "colour", "status.lang": "language",
       "viewer.full": "Open full screen", "viewer.close": "Close", "themes.label": "Site colour",
       "price.from": "from",
@@ -127,6 +128,7 @@
     "toast.noNumber": "Numéro WhatsApp pas encore configuré", "toast.name": "Indiquez votre prénom",
     "msg.hello": "Bonjour Tapvite ! 👋", "msg.name": "Je m'appelle", "msg.event": "Événement", "msg.model": "Modèle", "msg.plan": "Formule", "msg.date": "Date", "msg.city": "Ville", "msg.more": "Détails", "msg.custom": "Sur mesure",
     "section.home": "accueil",
+    "music.label": "Musique", "music.on": "Activer la musique", "music.off": "Couper la musique",
   };
 
   const $ = (s, root = document) => root.querySelector(s);
@@ -206,6 +208,7 @@
     $("#statusLang").textContent = l.toUpperCase();
     renderPrices();
     renderModels();
+    music.ui();
     try { localStorage.setItem("tv-lang", l); } catch (_) {}
   }
   $("#langBtn").addEventListener("click", () => setLang(lang === "fr" ? "en" : "fr"));
@@ -466,6 +469,7 @@
     document.body.style.overflow = "hidden";
     fitPhone();
     $("#statusMode").textContent = "PREVIEW";
+    music.hold(true);
     $(".viewer__icon[data-close]").focus();
   }
   // The demo renders at a real phone width (390 px) and is scaled to fit the mock-up,
@@ -485,6 +489,7 @@
     frameEl.src = "about:blank";
     document.body.style.overflow = "";
     $("#statusMode").textContent = "NORMAL";
+    music.hold(false);
     if (lastFocus) lastFocus.focus();
   }
   document.addEventListener("click", (e) => {
@@ -545,6 +550,74 @@
     window.open(`https://wa.me/${CONFIG.whatsapp}?text=${text}`, "_blank", "noopener");
   });
 
+  /* =========================================================
+     Background music: a calm jazz loop. Browsers only allow sound
+     after a user gesture, so it fades in on the first tap or click.
+     It pauses while a demo (which has its own music) is open.
+     ========================================================= */
+  const music = (() => {
+    const audio = $("#bgm"), btn = $("#musicBtn");
+    const VOLUME = 0.32;
+    let wanted = true, on = false, held = false, fadeRaf = 0;
+    try { wanted = localStorage.getItem("tv-music") !== "off"; } catch (_) {}
+    function fade(to, ms, done) {
+      cancelAnimationFrame(fadeRaf);
+      const from = audio.volume, t0 = performance.now();
+      const step = (now) => {
+        const k = clamp((now - t0) / ms, 0, 1);
+        audio.volume = clamp(from + (to - from) * k, 0, 1);
+        if (k < 1) fadeRaf = requestAnimationFrame(step); else if (done) done();
+      };
+      fadeRaf = requestAnimationFrame(step);
+    }
+    function ui() {
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", t(on ? "music.off" : "music.on"));
+      $("#musicLabel").textContent = t("music.label");
+    }
+    function play() {
+      if (on || held) return;
+      on = true; ui();
+      audio.volume = 0;
+      const p = audio.play();
+      const ok = () => { if (held) audio.pause(); else fade(VOLUME, 2500); };
+      if (p && p.then) p.then(ok).catch(() => { on = false; ui(); }); else ok();
+    }
+    function stop() {
+      if (!on) return;
+      on = false; ui();
+      fade(0, 600, () => audio.pause());
+    }
+    function save() { try { localStorage.setItem("tv-music", wanted ? "on" : "off"); } catch (_) {} }
+    btn.addEventListener("click", () => {
+      wanted = !on; save();
+      if (wanted) play(); else stop();
+    });
+    // First gesture anywhere on the page starts the music, unless the visitor turned it off before
+    const first = (e) => {
+      if (e.target.closest && e.target.closest("#musicBtn")) return;
+      window.removeEventListener("pointerdown", first, true);
+      window.removeEventListener("keydown", first, true);
+      if (wanted) play();
+    };
+    window.addEventListener("pointerdown", first, true);
+    window.addEventListener("keydown", first, true);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) audio.pause();
+      else if (on && !held) audio.play().catch(() => {});
+    });
+    return {
+      ui,
+      toggle() { btn.click(); },
+      hold(h) {
+        held = h;
+        if (h && on) { fade(0, 400, () => audio.pause()); }
+        else if (!h && on) { audio.play().then(() => fade(VOLUME, 1500)).catch(() => {}); }
+      },
+    };
+  })();
+
   /* ---------- Keyboard shortcuts (editor style) ---------- */
   document.addEventListener("keydown", (e) => {
     if ((e.target.closest && e.target.closest("input, select, textarea")) || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -552,6 +625,7 @@
     if (/^[1-4]$/.test(e.key)) { openViewer(MODELS[+e.key - 1].slug); return; }
     if (e.key === "t") { const i = THEMES.indexOf(document.documentElement.dataset.theme); setTheme(THEMES[(i + 1) % THEMES.length]); }
     if (e.key === "l") setLang(lang === "fr" ? "en" : "fr");
+    if (e.key === "m") music.toggle();
     if (e.key === "w") { closeViewer(); location.hash = "commander"; }
   });
 
@@ -568,6 +642,8 @@
   requestAnimationFrame(() => $(".hero__title").classList.add("is-in"));
   const qModel = new URLSearchParams(location.search).get("modele");
   if (qModel && [...$("#modelSelect").options].some((o) => o.value === qModel)) $("#modelSelect").value = qModel;
+  $("#year").textContent = new Date().getFullYear();
+  music.ui();
   onScroll();
   start();
 })();

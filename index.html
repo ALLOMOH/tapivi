@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -335,6 +335,8 @@
     <img src="assets/brand/tapvite-logo-light.svg" width="399" height="120" alt="Tapvite" class="footer__logo">
     <p class="footer__tag">Tap. Open. Celebrate.</p>
     <p class="footer__by"><span data-i18n="footer.by">Conçu et développé par</span> <a href="https://github.com/ALLOMOH" target="_blank" rel="noopener">SaurakiDev</a></p>
+    <p class="footer__legal">© <span id="year">2026</span> Tapvite · <span data-i18n="footer.rights">Tous droits réservés. Modèles, textes et code protégés : toute copie ou revente est interdite.</span></p>
+    <p class="footer__credit"><span data-i18n="footer.music">Musique :</span> « Smooth Lovin » Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
   </footer>
 
   <div class="status" aria-hidden="true">
@@ -357,8 +359,15 @@
     </div>
   </div>
 
+  <!-- Background music (starts softly on the first tap or click, can be turned off) -->
+  <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Activer la musique">
+    <span class="music__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music__label" id="musicLabel">Musique</span>
+  </button>
+  <audio id="bgm" src="assets/audio/ambiance.mp3" preload="none" loop></audio>
+
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>
