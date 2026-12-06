@@ -1,0 +1,2 @@
+# Contains the real client data used to build the demos: keep it private
+tools/make_demos.py

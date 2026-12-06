@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tapvite · Invitations digitales animées</title>
+  <meta name="description" content="Tapvite transforme votre faire-part en un site animé : enveloppe à ouvrir, musique, programme, itinéraire et compte à rebours. Mariages, dots, nikah, baptêmes, anniversaires, partout dans le monde.">
+  <meta name="theme-color" content="#2a0f2e">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tapvite · Tap. Open. Celebrate.">
+  <meta property="og:description" content="Des invitations digitales qui s'ouvrent comme une vraie enveloppe, avec musique et animations. Choisissez un modèle et commandez sur WhatsApp.">
+  <meta property="og:image" content="https://allomoh.github.io/tapvite/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.2s-7.6-4.6-9.7-9.3C.8 8.5 3 4.4 6.7 4.4c2.1 0 3.6 1.2 4.4 2.7.2.3.5.3.7 0 .8-1.5 2.3-2.7 4.4-2.7 3.7 0 5.9 4.1 4.4 7.5-2.1 4.7-8.6 9.3-8.6 9.3z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a8.8 8.8 0 0 0-7.6 13.3L3.3 20.7l4.5-1.1A8.8 8.8 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.9 8.2c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .6.5.9 1.6 2 2.6 2.5.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .5-.3 1.4-1.1 1.7-.8.4-1.7.4-3.5-.4-2.2-1-3.7-3.1-4-3.7-.5-.7-.9-1.7-.9-2.5s.3-1.3.6-1.8z" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></g></symbol>
+  </svg>
+
+  <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+  <!-- ============ HEADER ============ -->
+  <header class="top" id="top">
+    <a class="brand" href="#" aria-label="Tapvite">
+      <img src="assets/brand/tapvite-logo.svg" width="399" height="120" alt="Tapvite">
+    </a>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#modeles" data-i18n="nav.models">Modèles</a>
+      <a href="#etapes" data-i18n="nav.how">Comment ça marche</a>
+      <a href="#formules" data-i18n="nav.plans">Formules</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top__tools">
+      <div class="themes" role="group" aria-label="Couleur du site" data-i18n-aria="themes.label">
+        <button type="button" class="theme-dot" data-set-theme="orange" aria-label="Orange"></button>
+        <button type="button" class="theme-dot" data-set-theme="blue" aria-label="Bleu"></button>
+        <button type="button" class="theme-dot" data-set-theme="red" aria-label="Rouge"></button>
+        <button type="button" class="theme-dot" data-set-theme="green" aria-label="Vert"></button>
+      </div>
+      <button type="button" class="lang" id="langBtn" aria-label="Switch to English"><svg><use href="#i-globe"/></svg><span>EN</span></button>
+      <a class="btn btn--wa btn--sm" href="#commander"><svg><use href="#i-wa"/></svg><span data-i18n="cta.order">Commander</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__text">
+        <p class="kicker r"><span class="kicker__dot"></span> <span data-i18n="hero.kicker">Invitations digitales · partout dans le monde</span></p>
+        <h1 class="hero__title r">
+          <span data-i18n="hero.t1">Des invitations</span>
+          <em data-i18n="hero.t2">qui s'ouvrent</em>
+          <span data-i18n="hero.t3">comme par magie.</span>
+        </h1>
+        <p class="hero__lead r" data-i18n="hero.lead">Votre faire-part devient un site animé : une enveloppe à toucher, de la musique, le programme, l'itinéraire et le compte à rebours. Un seul lien à partager sur WhatsApp, et vos invités, où qu'ils soient, vivent l'émotion.</p>
+        <div class="hero__ctas r">
+          <a class="btn" href="#modeles"><span data-i18n="cta.models">Voir les modèles</span><svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#commander"><svg><use href="#i-wa"/></svg><span data-i18n="cta.wa">Écrire sur WhatsApp</span></a>
+        </div>
+        <ul class="hero__facts r">
+          <li><b>24–72 h</b><span data-i18n="facts.delivery">livraison</span></li>
+          <li><b>1</b><span data-i18n="facts.link">lien à partager</span></li>
+          <li><b>♥</b><span data-i18n="facts.music">musique &amp; animations</span></li>
+        </ul>
+      </div>
+
+      <!-- Live envelope demo -->
+      <div class="hero__demo r r--zoom">
+        <div class="demo-env" id="demoEnv">
+          <span class="demo-env__orbit" aria-hidden="true"><span></span></span>
+          <button type="button" class="env" id="heroEnv" aria-label="Ouvrir l'enveloppe" data-i18n-aria="env.aria">
+            <span class="env__back"></span>
+            <span class="env__card">
+              <span class="env__heart"><svg><use href="#heart"/></svg></span>
+              <span class="env__names" data-i18n="env.names">Vos noms ici</span>
+              <span class="env__sub" data-i18n="env.sub">Vous êtes invité·e</span>
+            </span>
+            <svg class="env__front" viewBox="0 0 145 100" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 72.5,54 145,0 145,100 0,100" class="env__front-fill"/>
+              <polyline points="0,100 62,47" class="env__line"/>
+              <polyline points="145,100 83,47" class="env__line"/>
+            </svg>
+            <svg class="env__flap" viewBox="0 0 145 60" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 145,0 72.5,58" class="env__flap-fill"/>
+            </svg>
+            <span class="env__seal"><svg><use href="#heart"/></svg></span>
+          </button>
+          <p class="demo-env__hint"><span class="tap-ring" aria-hidden="true"></span><span data-i18n="env.hint">Touchez l'enveloppe</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MODELS ============ -->
+    <section class="section" id="modeles">
+      <header class="section__head">
+        <p class="eyebrow r" data-i18n="models.eyebrow">01 · Modèles</p>
+        <h2 class="section__title r"><span data-i18n="models.t1">Choisissez votre</span> <em data-i18n="models.t2">univers</em></h2>
+        <p class="section__lead r" data-i18n="models.lead">Chaque modèle est un vrai site animé. Ouvrez la démo, touchez l'enveloppe, bougez la souris ou le doigt : c'est exactement ce que verront vos invités.</p>
+      </header>
+
+      <div class="models" id="models"></div>
+    </section>
+
+    <!-- ============ STEPS ============ -->
+    <section class="section" id="etapes">
+      <header class="section__head">
+        <p class="eyebrow r" data-i18n="how.eyebrow">02 · Comment ça marche</p>
+        <h2 class="section__title r"><span data-i18n="how.t1">De votre affiche</span> <em data-i18n="how.t2">à votre lien</em></h2>
+      </header>
+      <ol class="steps">
+        <li class="step r r--right"><span class="step__n">1</span><h3 data-i18n="how.s1.t">Choisissez</h3><p data-i18n="how.s1.p">Un modèle de la galerie, ou envoyez simplement votre affiche : on s'en inspire.</p></li>
+        <li class="step r r--right"><span class="step__n">2</span><h3 data-i18n="how.s2.t">Envoyez vos infos</h3><p data-i18n="how.s2.p">Noms, dates, lieux, photo, contacts… directement sur WhatsApp.</p></li>
+        <li class="step r r--right"><span class="step__n">3</span><h3 data-i18n="how.s3.t">On crée, vous validez</h3><p data-i18n="how.s3.p">Vous recevez un aperçu, on ajuste les détails avec vous.</p></li>
+        <li class="step r r--right"><span class="step__n">4</span><h3 data-i18n="how.s4.t">Partagez</h3><p data-i18n="how.s4.p">Votre lien et un QR code à imprimer sur vos cartons. Vos invités n'ont plus qu'à toucher.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ PLANS ============ -->
+    <section class="section" id="formules">
+      <header class="section__head">
+        <p class="eyebrow r" data-i18n="plans.eyebrow">03 · Formules</p>
+        <h2 class="section__title r"><span data-i18n="plans.t1">Une formule pour</span> <em data-i18n="plans.t2">chaque fête</em></h2>
+      </header>
+      <div class="plans">
+        <article class="plan r" data-plan="essentiel">
+          <h3 class="plan__name">Essentiel</h3>
+          <p class="plan__price" data-price="essentiel"></p>
+          <ul class="plan__list">
+            <li data-i18n="plan.e1">Enveloppe animée à ouvrir</li>
+            <li data-i18n="plan.e2">Une page : noms, date, lieu</li>
+            <li data-i18n="plan.e3">Musique de fond</li>
+            <li data-i18n="plan.e4">Itinéraire Google Maps</li>
+            <li data-i18n="plan.e5">Compte à rebours</li>
+          </ul>
+          <a class="btn btn--ghost" href="#commander" data-pick-plan="Essentiel"><span data-i18n="cta.pick">Choisir</span><svg><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="plan plan--hot r" data-plan="premium">
+          <span class="plan__badge" data-i18n="plans.popular">Le plus demandé</span>
+          <h3 class="plan__name">Premium</h3>
+          <p class="plan__price" data-price="premium"></p>
+          <ul class="plan__list">
+            <li data-i18n="plan.p0">Tout l'Essentiel, plus :</li>
+            <li data-i18n="plan.p1">Programme sur plusieurs jours</li>
+            <li data-i18n="plan.p2">Animations interactives (souris &amp; doigt)</li>
+            <li data-i18n="plan.p3">Photo du couple, dress code</li>
+            <li data-i18n="plan.p4">Ajout au calendrier &amp; partage</li>
+            <li data-i18n="plan.p5">QR code à imprimer</li>
+          </ul>
+          <a class="btn" href="#commander" data-pick-plan="Premium"><span data-i18n="cta.pick">Choisir</span><svg><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="plan r" data-plan="prestige">
+          <h3 class="plan__name">Prestige</h3>
+          <p class="plan__price" data-price="prestige"></p>
+          <ul class="plan__list">
+            <li data-i18n="plan.x0">Tout le Premium, plus :</li>
+            <li data-i18n="plan.x1">Design 100 % sur mesure</li>
+            <li data-i18n="plan.x2">Bilingue (ex. français / anglais)</li>
+            <li data-i18n="plan.x3">Confirmation de présence</li>
+            <li data-i18n="plan.x4">Galerie photos</li>
+            <li data-i18n="plan.x5">Livraison express</li>
+          </ul>
+          <a class="btn btn--ghost" href="#commander" data-pick-plan="Prestige"><span data-i18n="cta.pick">Choisir</span><svg><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+      <p class="plans__note r" data-i18n="plans.note">Mariage, dot, nikah, fiançailles, baptême, anniversaire, inauguration, hommage… dites-nous votre événement.</p>
+    </section>
+
+    <!-- ============ ORDER ============ -->
+    <section class="section" id="commander">
+      <div class="order r">
+        <div class="order__intro">
+          <p class="eyebrow" data-i18n="order.eyebrow">04 · Commander</p>
+          <h2 class="section__title"><span data-i18n="order.t1">Parlons de</span> <em data-i18n="order.t2">votre fête</em></h2>
+          <p class="section__lead" data-i18n="order.lead">Remplissez ces quelques lignes : votre message s'ouvre directement dans WhatsApp, prêt à envoyer. On vous répond rapidement.</p>
+          <div class="order__wa">
+            <svg><use href="#i-wa"/></svg>
+            <span data-i18n="order.note">Pas de compte à créer, pas de paiement en ligne : tout se fait en discutant.</span>
+          </div>
+        </div>
+        <form class="form" id="orderForm" novalidate>
+          <label class="field"><span data-i18n="f.name">Votre prénom</span><input name="name" autocomplete="given-name" required></label>
+          <label class="field"><span data-i18n="f.event">Type d'événement</span>
+            <select name="event">
+              <option data-i18n="ev.wedding">Mariage</option>
+              <option data-i18n="ev.nikah">Mariage musulman (Nikah)</option>
+              <option data-i18n="ev.dot">Mariage coutumier / Dot</option>
+              <option data-i18n="ev.engage">Fiançailles</option>
+              <option data-i18n="ev.baptism">Baptême</option>
+              <option data-i18n="ev.birthday">Anniversaire</option>
+              <option data-i18n="ev.tribute">Hommage / Funérailles</option>
+              <option data-i18n="ev.other">Autre</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="f.model">Modèle</span><select name="model" id="modelSelect"></select></label>
+          <label class="field"><span data-i18n="f.plan">Formule</span>
+            <select name="plan" id="planSelect"><option>Essentiel</option><option selected>Premium</option><option>Prestige</option></select>
+          </label>
+          <label class="field"><span data-i18n="f.date">Date de l'événement</span><input name="date" type="date"></label>
+          <label class="field"><span data-i18n="f.city">Ville / pays</span><input name="city" autocomplete="address-level2"></label>
+          <label class="field field--wide"><span data-i18n="f.msg">Un mot sur votre projet (facultatif)</span><textarea name="msg" rows="3"></textarea></label>
+          <button class="btn btn--wa field--wide" type="submit"><svg><use href="#i-wa"/></svg><span data-i18n="f.send">Envoyer sur WhatsApp</span></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <header class="section__head">
+        <p class="eyebrow r" data-i18n="faq.eyebrow">05 · Questions</p>
+        <h2 class="section__title r"><span data-i18n="faq.t1">Vous vous</span> <em data-i18n="faq.t2">demandez…</em></h2>
+      </header>
+      <div class="faq">
+        <details class="r"><summary data-i18n="faq.q1">Mes invités doivent-ils installer une application ?</summary><p data-i18n="faq.a1">Non. C'est un simple lien qui s'ouvre sur téléphone, tablette ou ordinateur, partout dans le monde.</p></details>
+        <details class="r"><summary data-i18n="faq.q2">Combien de temps pour recevoir mon invitation ?</summary><p data-i18n="faq.a2">En général 24 à 72 heures après réception de toutes vos informations. Plus vite en formule express.</p></details>
+        <details class="r"><summary data-i18n="faq.q3">Puis-je partir de ma propre affiche ?</summary><p data-i18n="faq.a3">Oui, c'est même notre spécialité : envoyez votre affiche, on reprend ses couleurs, ses textes et son style.</p></details>
+        <details class="r"><summary data-i18n="faq.q4">Et la musique ?</summary><p data-i18n="faq.a4">On choisit avec vous une mélodie libre de droits adaptée à votre fête : douce, joyeuse, traditionnelle ou spirituelle.</p></details>
+        <details class="r"><summary data-i18n="faq.q5">Comment se passe le paiement ?</summary><p data-i18n="faq.a5">On en discute sur WhatsApp : Mobile Money, virement ou autre moyen selon votre pays.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/brand/tapvite-logo-light.svg" width="399" height="120" alt="Tapvite" class="footer__logo">
+    <p class="footer__tag">Tap. Open. Celebrate.</p>
+    <p class="footer__by"><span data-i18n="footer.by">Conçu et développé par</span> <a href="https://github.com/ALLOMOH" target="_blank" rel="noopener">SaurakiDev</a></p>
+  </footer>
+
+  <!-- Editor-style status bar, a nod to the developer's portfolio -->
+  <div class="status" aria-hidden="true">
+    <span class="status__mode" id="statusMode">NORMAL</span>
+    <span class="status__file">tapvite ▸ <b id="statusSection">accueil</b></span>
+    <span class="status__keys"><kbd>1</kbd>–<kbd>4</kbd> <span data-i18n="status.demos">démos</span> · <kbd>t</kbd> <span data-i18n="status.theme">couleur</span> · <kbd>l</kbd> <span data-i18n="status.lang">langue</span> · <kbd>w</kbd> WhatsApp</span>
+    <span class="status__right"><span id="statusLang">FR</span> · ♥</span>
+  </div>
+
+  <!-- Live preview in a phone -->
+  <div class="viewer" id="viewer" hidden>
+    <div class="viewer__backdrop" data-close></div>
+    <div class="viewer__panel" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <div class="viewer__bar">
+        <p class="viewer__title" id="viewerTitle"></p>
+        <a class="viewer__icon" id="viewerOpen" target="_blank" rel="noopener" aria-label="Ouvrir en plein écran" data-i18n-aria="viewer.full"><svg><use href="#i-ext"/></svg></a>
+        <button class="viewer__icon" type="button" data-close aria-label="Fermer" data-i18n-aria="viewer.close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="phone"><span class="phone__notch"></span><iframe id="viewerFrame" title="Aperçu du modèle" allow="autoplay"></iframe></div>
+      <a class="btn btn--wa" id="viewerOrder" href="#commander"><svg><use href="#i-wa"/></svg><span data-i18n="cta.thisModel">Je veux ce modèle</span></a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="assets/js/main.js?v=3" defer></script>
+</body>
+</html>
