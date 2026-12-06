@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -43,6 +43,7 @@
   </svg>
 
   <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+  <div class="streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
   <!-- ============ HEADER ============ -->
@@ -90,6 +91,13 @@
       </div>
 
       <div class="hero__demo r r--zoom">
+        <figure class="hero__photo">
+          <picture>
+            <source srcset="assets/img/couple.webp" type="image/webp">
+            <img src="assets/img/couple.jpg" width="1400" height="933" alt="Un couple de mariés rit de joie en découvrant son invitation sur un téléphone" data-i18n-alt="hero.photoAlt" fetchpriority="high">
+          </picture>
+          <figcaption class="hero__bubble"><svg><use href="#heart"/></svg><span data-i18n="hero.bubble">« C'est notre invitation ! »</span></figcaption>
+        </figure>
         <div class="demo-env" id="demoEnv">
           <span class="demo-env__orbit" aria-hidden="true"><span></span></span>
           <button type="button" class="env" id="heroEnv" aria-label="Ouvrir l'enveloppe" data-i18n-aria="env.aria">
@@ -109,7 +117,7 @@
             </svg>
             <span class="env__seal"><svg><use href="#heart"/></svg></span>
           </button>
-          <p class="demo-env__hint"><span class="tap-ring" aria-hidden="true"></span><span data-i18n="env.hint">Touchez l'enveloppe, essayez !</span></p>
+          <p class="demo-env__hint"><span class="tap-ring" aria-hidden="true"></span><span data-i18n="env.hint">Touchez l'enveloppe !</span></p>
         </div>
       </div>
     </section>
@@ -128,6 +136,10 @@
           <h3 data-i18n="why.c1.t">L'effet « waouh » dès la première seconde</h3>
           <p data-i18n="why.c1.p">Vos invités touchent l'enveloppe, le sceau saute, la carte s'élève. Une Tapvite, on ne la fait pas défiler : on la vit.</p>
           <span class="cell__deco" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
+          <picture class="cell__photo">
+            <source srcset="assets/img/joy.webp" type="image/webp">
+            <img src="assets/img/joy.jpg" width="900" height="1350" alt="Une invitée éclate de joie en ouvrant son invitation sur son téléphone" data-i18n-alt="why.photoAlt" loading="lazy">
+          </picture>
         </article>
         <article class="cell r">
           <span class="cell__icon"><svg><use href="#i-note"/></svg></span>
@@ -347,6 +359,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>

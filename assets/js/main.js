@@ -66,10 +66,12 @@
       "cta.order": "Order", "cta.models": "See the templates", "cta.wa": "Order on WhatsApp",
       "cta.pickE": "Choose Essentiel", "cta.pickP": "Choose Premium", "cta.pickX": "Choose Prestige",
       "cta.thisModel": "I want this design", "cta.demo": "Live demo", "cta.demoShort": "Demo", "cta.choose": "Choose it",
+      "hero.photoAlt": "A newlywed couple laughing with joy as they discover their invitation on a phone", "hero.bubble": "\u201cIt's our invitation!\u201d",
+      "why.photoAlt": "A guest bursting with joy as she opens her invitation on her phone",
       "hero.t1": "Don't send them", "hero.t2": "a picture.", "hero.t3": "Send a feeling.",
       "hero.lead": "Tapvite turns your poster into a living invitation: an envelope to tap, music that starts, hearts that fly… and every detail of your celebration at their fingertips. One link on WhatsApp, and every guest says \u201cwow\u201d.",
       "facts.delivery": "to delivery", "facts.app": "app to install",
-      "env.names": "Your names here", "env.sub": "You are invited", "env.hint": "Tap the envelope, try it!", "env.aria": "Open the envelope",
+      "env.names": "Your names here", "env.sub": "You are invited", "env.hint": "Tap the envelope!", "env.aria": "Open the envelope",
       "why.eyebrow": "01 · Why Tapvite", "why.t1": "Everything your paper card", "why.t2": "will never do.",
       "why.c1.t": "The \u201cwow\u201d from the very first second", "why.c1.p": "Guests tap the envelope, the seal pops, the card rises. You don't scroll through a Tapvite: you live it.",
       "why.c2.t": "Music that feels like you", "why.c2.p": "Gentle, joyful or spiritual: it starts when the envelope opens and sets the mood.",
@@ -178,6 +180,8 @@
   /* ---------- Language ---------- */
   const htmlFR = new Map();
   $$("[data-i18n]").forEach((el) => htmlFR.set(el, el.innerHTML));
+  const altFR = new Map();
+  $$("[data-i18n-alt]").forEach((el) => altFR.set(el, el.alt));
   const ariaFR = new Map();
   $$("[data-i18n-aria]").forEach((el) => ariaFR.set(el, el.getAttribute("aria-label")));
   function setLang(l) {
@@ -189,6 +193,10 @@
     });
     splitTitles();
     renderMarquee();
+    $$("[data-i18n-alt]").forEach((el) => {
+      const k = el.dataset.i18nAlt;
+      el.alt = l === "en" && I18N.en[k] ? I18N.en[k] : altFR.get(el);
+    });
     $$("[data-i18n-aria]").forEach((el) => {
       const k = el.dataset.i18nAria;
       el.setAttribute("aria-label", l === "en" && I18N.en[k] ? I18N.en[k] : ariaFR.get(el));
@@ -556,6 +564,7 @@
   $$(".hero .r").forEach((el, i) => el.style.setProperty("--d", `${0.45 + i * 0.12}s`));
   observe($$(".r"));
   observe($$("[data-split]").filter((el) => !el.closest(".hero")));
+  observe($$(".section__head"));
   requestAnimationFrame(() => $(".hero__title").classList.add("is-in"));
   const qModel = new URLSearchParams(location.search).get("modele");
   if (qModel && [...$("#modelSelect").options].some((o) => o.value === qModel)) $("#modelSelect").value = qModel;
