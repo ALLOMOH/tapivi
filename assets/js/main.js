@@ -588,8 +588,9 @@
   });
 
   /* =========================================================
-     Background music: a calm jazz loop. Browsers only allow sound
-     after a user gesture, so it fades in on the first tap or click.
+     Background music: a calm jazz loop. It fades in as soon as the
+     loading intro opens. If the browser blocks sound until a gesture,
+     it starts on the first real tap, click or key instead.
      It pauses while a demo (which has its own music) is open.
      ========================================================= */
   const music = (() => {
@@ -631,15 +632,17 @@
       wanted = !on; save();
       if (wanted) play(); else stop();
     });
-    // First gesture anywhere on the page starts the music, unless the visitor turned it off before
+    // Start right after the loading intro, unless the visitor turned it off before
+    (window.TV_READY || Promise.resolve()).then(() => setTimeout(() => { if (wanted) play(); }, 400));
+    // Blocked by the browser? A finger that only scrolls does not count as a tap,
+    // so keep listening until a real gesture actually starts it.
+    const GESTURES = ["pointerup", "touchend", "click", "keydown", "mousedown"];
     const first = (e) => {
       if (e.target.closest && e.target.closest("#musicBtn")) return;
-      window.removeEventListener("pointerdown", first, true);
-      window.removeEventListener("keydown", first, true);
-      if (wanted) play();
+      if (on || !wanted) { GESTURES.forEach((ev) => window.removeEventListener(ev, first, true)); return; }
+      play();
     };
-    window.addEventListener("pointerdown", first, true);
-    window.addEventListener("keydown", first, true);
+    GESTURES.forEach((ev) => window.addEventListener(ev, first, { capture: true, passive: true }));
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) audio.pause();
       else if (on && !held) audio.play().catch(() => {});

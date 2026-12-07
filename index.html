@@ -396,15 +396,15 @@
     </div>
   </div>
 
-  <!-- Background music (starts softly on the first tap or click, can be turned off) -->
+  <!-- Background music (fades in after the loading intro, can be turned off) -->
   <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Activer la musique">
     <span class="music__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="music__label" id="musicLabel">Musique</span>
   </button>
-  <audio id="bgm" src="assets/audio/ambiance.mp3" preload="none" loop></audio>
+  <audio id="bgm" src="assets/audio/ambiance.mp3" preload="auto" loop></audio>
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="assets/js/main.js?v=11" defer></script>
+  <script src="assets/js/main.js?v=12" defer></script>
 </body>
 </html>
