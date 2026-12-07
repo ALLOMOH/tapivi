@@ -71,7 +71,15 @@
       Promise.all([p, ready]).then(schedule, function () {});
     }
     unlock();
-    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { addEventListener(ev, unlock, { once: true, passive: true }); });
+    // A finger that only scrolls does not count as a tap for browsers, so keep
+    // listening until a real tap/click/key opens the sound (then stop).
+    var EVS = ["pointerup", "touchend", "click", "keydown", "mousedown"];
+    function onGesture() {
+      if (ctx.state === "running") { EVS.forEach(function (ev) { removeEventListener(ev, onGesture, true); }); return; }
+      try { var s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch (_) {}
+      unlock();
+    }
+    EVS.forEach(function (ev) { addEventListener(ev, onGesture, { capture: true, passive: true }); });
     return { play: function (n, vol) { if (ctx.state === "running") voice(n, vol, ctx.currentTime); } };
   })();
 

@@ -16,7 +16,7 @@
 
   /* ---------- sounds ---------- */
   var sfx = (function () {
-    var off = { ready: Promise.resolve(), play: function () {} };
+    var off = { ready: Promise.resolve(), play: function () {}, running: function () { return false; }, onUnlock: function () {} };
     try { if (localStorage.getItem("tv-music") === "off") return off; } catch (_) {}
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return off;
@@ -41,18 +41,33 @@
       s.connect(g).connect(ctx.destination);
       s.start(when);
     }
-    // try now (allowed when arriving from the home page by a click); otherwise
-    // the first touch unlocks sound for what appears next
+    // Try now (allowed when the browser already trusts the site). Otherwise the
+    // first real tap/click/key unlocks it: a finger that only scrolls does not
+    // count for browsers, so we keep listening until it works.
     var resumed = ctx.state === "running" ? Promise.resolve() : ctx.resume().catch(function () {});
-    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
-      addEventListener(ev, function () { if (ctx.state !== "running") ctx.resume(); }, { once: true, passive: true });
-    });
+    var EVS = ["pointerup", "touchend", "click", "keydown", "mousedown"];
+    var onUnlock = null;
+    function tryUnlock() {
+      if (ctx.state === "running") return done();
+      ctx.resume().then(function () { if (ctx.state === "running") done(); }, function () {});
+      // iOS: a silent sound started inside the tap is what really opens the audio
+      try { var s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch (_) {}
+    }
+    function done() {
+      EVS.forEach(function (ev) { removeEventListener(ev, tryUnlock, true); });
+      if (onUnlock) { var f = onUnlock; onUnlock = null; f(); }
+    }
+    EVS.forEach(function (ev) { addEventListener(ev, tryUnlock, { capture: true, passive: true }); });
     // wait for the sounds, but never hold the page more than 700 ms
     var ready = Promise.race([
       Promise.all(loads.concat([resumed])),
       new Promise(function (r) { setTimeout(r, 700); }),
     ]);
-    return { ready: ready, play: play };
+    return {
+      ready: ready, play: play,
+      running: function () { return ctx.state === "running"; },
+      onUnlock: function (f) { if (ctx.state === "running") return; onUnlock = f; },
+    };
   })();
 
   /* ---------- reveal ---------- */
@@ -62,12 +77,22 @@
 
   sfx.ready.then(function () {
     // page opening: swoosh + one tick per line as it appears
-    sfx.play("open", 0.3, 0);
-    hero.forEach(function (el, i) {
-      var d = 0.12 + i * STEP;
-      el.style.transitionDelay = d + "s";
-      el.classList.add("is-in");
-      sfx.play("letter", 0.18, d + 0.05);
+    function heroIn() {
+      sfx.play("open", 0.3, 0);
+      hero.forEach(function (el, i) {
+        var d = 0.12 + i * STEP;
+        el.style.transitionDelay = d + "s";
+        el.classList.add("is-in");
+        sfx.play("letter", 0.18, d + 0.05);
+      });
+    }
+    heroIn();
+    // Sound was still blocked (page opened directly)? On the first tap, if the
+    // visitor is still at the top, the title writes itself again, with sound.
+    sfx.onUnlock(function () {
+      if (scrollY > innerHeight * 0.4) return;
+      hero.forEach(function (el) { el.style.transitionDelay = "0s"; el.classList.remove("is-in"); });
+      setTimeout(heroIn, 320);
     });
 
     var io = new IntersectionObserver(function (entries) {
