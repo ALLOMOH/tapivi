@@ -16,6 +16,7 @@
     en: ["Wedding", "Nikah", "Dowry", "Engagement", "Naming day", "Birthday", "Tribute", "Opening", "Gala", "Graduation"],
   };
 
+  // Cards show modeles/<slug>/assets/img/couple.svg, or the file named in `cover`.
   const MODELS = [
     {
       slug: "lanternes", name: "Nuit de Lanternes", lang: "EN",
@@ -55,6 +56,16 @@
       desc: {
         fr: "Ivoire et terre cuite, fleurs dessinées à la main, cœurs qui montent doucement, compte à rebours et ajout au calendrier.",
         en: "Ivory and terracotta, hand-drawn flowers, softly rising hearts, countdown and add-to-calendar.",
+      },
+    },
+    {
+      slug: "rose-ecarlate", name: "Rose Écarlate", lang: "FR", cover: "couverture.webp",
+      bg: "linear-gradient(180deg,#fffdf7,#f3d596)", env: "#b00712", seal: "#e9b428",
+      swatches: ["#c0050e", "#5a040b", "#e9b428", "#fef6e6"],
+      tags: { fr: ["Mariage", "Carte animée"], en: ["Wedding", "Animated card"] },
+      desc: {
+        fr: "Enveloppe rouge fleurie et bagues en or, carte qui sort et tourne à 360°, textes qui s'écrivent ligne après ligne, pluie de pétales au son de la kora.",
+        en: "Red envelope with roses and gold rings, a card that slides out and spins a full 360°, text writing itself line by line, falling petals to the sound of the kora.",
       },
     },
   ];
@@ -152,7 +163,7 @@
     modelsEl.innerHTML = MODELS.map((m, i) => `
       <article class="model r" style="--d:${(i % 3) * 0.12}s">
         <div class="model__visual" style="--bg:${m.bg};--env:${m.env};--seal:${m.seal}" data-open="${m.slug}" role="button" tabindex="0" aria-label="${t("cta.demo")} · ${m.name}">
-          <img src="modeles/${m.slug}/assets/img/couple.svg" alt="" loading="lazy">
+          <img src="modeles/${m.slug}/assets/img/${m.cover ?? "couple.svg"}" alt="" loading="lazy">
           <span class="model__env"></span>
           <span class="model__num">0${i + 1} · ${m.lang}</span>
           <span class="model__play"><svg><use href="#i-eye"/></svg>${t("cta.demo")}</span>
@@ -689,7 +700,7 @@
   document.addEventListener("keydown", (e) => {
     if ((e.target.closest && e.target.closest("input, select, textarea")) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "Escape" && !viewer.hidden) { closeViewer(); return; }
-    if (/^[1-4]$/.test(e.key)) { openViewer(MODELS[+e.key - 1].slug); return; }
+    if (/^[1-5]$/.test(e.key)) { openViewer(MODELS[+e.key - 1].slug); return; }
     if (e.key === "t") { const i = THEMES.indexOf(document.documentElement.dataset.theme); setTheme(THEMES[(i + 1) % THEMES.length]); }
     if (e.key === "l") setLang(lang === "fr" ? "en" : "fr");
     if (e.key === "m") music.toggle();

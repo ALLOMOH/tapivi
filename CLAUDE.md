@@ -63,6 +63,7 @@ Tout ce qui se modifie souvent est en haut du fichier :
 | `velours-bordeaux` | Velours Bordeaux | FR | Mariage musulman, frise du programme |
 | `kente-royal` | Kente Royal | FR | Dot / mariage coutumier |
 | `terre-cuite` | Terre Cuite | FR | Fiançailles / coutumier |
+| `rose-ecarlate` | Rose Écarlate | FR | Mariage, carte unique (structure à part, voir ci-dessous) |
 
 Chaque modèle est **indépendant** : il ne charge rien de `assets/` à la racine (sauf l'URL absolue de `og.jpg`),
 pour pouvoir être livré seul à un client (option « code source »). Structure identique pour tous :
@@ -76,6 +77,10 @@ modeles/<slug>/
   assets/img/favicon.svg
   assets/audio/<titre>.mp3 Musique libre de droits
 ```
+
+**Exception, `rose-ecarlate`** : une enveloppe puis une seule carte plein écran, sans défilement. Pas de compte à rebours,
+d'agenda `.ics` ni de liens directs, et ses id sont différents (`#env`, `#carte`, `#musique`). Sa carte de vitrine utilise
+`assets/img/couverture.webp` (champ `cover` dans `MODELS`) à la place de `couple.svg`.
 
 Briques communes à retrouver dans chaque `index.html` / `main.js` (mêmes id, à garder) :
 
@@ -103,9 +108,10 @@ D'autres modèles vont être ajoutés : suivre cette procédure pour qu'ils s'in
 6. Musique libre de droits dans `assets/audio/`, et la créditer dans `README.md` (section Credits).
 7. Déclarer le modèle dans `MODELS` (`assets/js/main.js`) : `slug`, `name`, `lang`, `bg` (dégradé de la carte),
    `env` / `seal` (couleurs de l'enveloppe et du sceau), `swatches`, `tags` et `desc` en `fr` et `en`.
-   La carte affiche `modeles/<slug>/assets/img/couple.svg` : ce fichier doit exister.
-8. Raccourcis clavier : `main.js` limite les touches à `/^[1-4]$/` et `index.html` affiche `1–4` dans la barre
-   d'état. Au-delà de 4 modèles, mettre à jour les deux (jusqu'à 9 touches possibles).
+   La carte affiche `modeles/<slug>/assets/img/couple.svg` : ce fichier doit exister,
+   sauf si `cover` nomme une autre image du même dossier.
+8. Raccourcis clavier : `main.js` limite les touches à `/^[1-5]$/` et `index.html` affiche `1–5` dans la barre
+   d'état. Au-delà de 5 modèles, mettre à jour les deux (jusqu'à 9 touches possibles).
 9. Monter le numéro de cache (`?v=`) des fichiers modifiés (voir ci-dessous), tester, committer, pousser.
 
 ## Conventions
@@ -126,7 +132,7 @@ D'autres modèles vont être ajoutés : suivre cette procédure pour qu'ils s'in
 
 ## Vérifier avant de pousser
 
-1. `python -m http.server 8000`, ouvrir la vitrine : intro, cartes des modèles, visionneuse (touches `1`–`4`, `Esc`),
+1. `python -m http.server 8000`, ouvrir la vitrine : intro, cartes des modèles, visionneuse (touches `1`–`5`, `Esc`),
    bascule de langue (`l`), formulaire qui ouvre WhatsApp avec le bon message.
 2. Ouvrir chaque modèle modifié : enveloppe, musique, compte à rebours, `.ics`, partage.
 3. Console du navigateur sans erreur.
